@@ -65,6 +65,18 @@ assets/*.faa
 *.log
 *.bak
 
+# Project specific: tmp directory (keep structure)
+tmp/
+# But keep important structure
+!tmp/.gitkeep
+
+# ML training outputs
+data/ml_training/models/*.pkl
+data/ml_training/models/*.joblib
+data/ml_training/processed/*.pkl
+*.h5
+*.ckpt
+
 # Jupyter Notebooks
 .ipynb_checkpoints/
 *.ipynb
