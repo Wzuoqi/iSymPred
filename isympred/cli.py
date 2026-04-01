@@ -177,6 +177,360 @@ def predict_meta(input, output, mode, db_path, threads, evalue):
 
 
 # =============================================================================
+# Data Preprocessing Commands
+# =============================================================================
+
+@main.command("preprocess-qiime")
+@click.option(
+    "--input",
+    "-i",
+    type=click.Path(exists=True),
+    required=True,
+    help="Input directory containing raw QIIME2 taxonomy files",
+)
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(),
+    required=True,
+    help="Output directory for standardized files",
+)
+@click.option(
+    "--threads",
+    "-t",
+    type=int,
+    default=4,
+    help="Number of parallel threads (default: 4)",
+)
+@click.option(
+    "--verbose",
+    "-v",
+    is_flag=True,
+    default=False,
+    help="Enable verbose output",
+)
+def preprocess_qiime(input, output, threads, verbose):
+    """
+    Preprocess raw QIIME2 taxonomy files for ML training (amplicon data).
+
+    Converts QIIME2 taxonomy format to standardized TSV format.
+    Each input file should be named with SRA ID (e.g., SRR123456.qiime.taxonomy.tsv).
+
+    Example:
+        isympred preprocess-qiime -i raw_samples/ -o standardized/ -t 8
+    """
+    from isympred.ml.preprocess_samples import preprocess_samples
+
+    click.echo("=" * 60)
+    click.echo("Amplicon (QIIME2) Taxonomy File Preprocessing")
+    click.echo("=" * 60)
+    click.echo(f"Input directory:  {input}")
+    click.echo(f"Output directory: {output}")
+    click.echo(f"Threads:          {threads}")
+    click.echo("-" * 60)
+
+    try:
+        results_df = preprocess_samples(
+            input_dir=input,
+            output_dir=output,
+            n_jobs=threads
+        )
+
+        success_count = (results_df['status'] == 'success').sum()
+        error_count = (results_df['status'] == 'error').sum()
+
+        click.echo("-" * 60)
+        click.echo("Preprocessing completed!")
+        click.echo(f"  Success: {success_count}")
+        click.echo(f"  Errors:  {error_count}")
+
+        if success_count > 0:
+            success_df = results_df[results_df['status'] == 'success']
+            click.echo(f"  Total taxa:    {success_df['output_rows'].sum():,}")
+            click.echo(f"  Avg taxa/sample: {success_df['output_rows'].mean():.1f}")
+            click.echo(f"  Total reads:   {success_df['total_abundance'].sum():,}")
+
+        if error_count > 0:
+            click.echo(f"\nErrors encountered:")
+            for _, row in results_df[results_df['status'] == 'error'].head(5).iterrows():
+                click.echo(f"  {row['sra_id']}: {row['error']}")
+
+        click.echo(f"\nOutput directory: {output}")
+
+    except Exception as e:
+        click.echo(f"Error during preprocessing: {e}", err=True)
+        raise click.Abort()
+
+
+@main.command("preprocess-kraken")
+@click.option(
+    "--input",
+    "-i",
+    type=click.Path(exists=True),
+    required=True,
+    help="Input directory containing raw Kraken2 kreport files",
+)
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(),
+    required=True,
+    help="Output directory for standardized files",
+)
+@click.option(
+    "--threads",
+    "-t",
+    type=int,
+    default=4,
+    help="Number of parallel threads (default: 4)",
+)
+@click.option(
+    "--min-rank",
+    "-r",
+    type=click.Choice(['R1', 'K', 'P', 'C', 'O', 'F', 'G', 'S'], case_sensitive=False),
+    default="S",
+    help="Minimum taxonomic rank to include (default: S for species+)",
+)
+@click.option(
+    "--min-reads",
+    type=int,
+    default=1,
+    help="Minimum reads threshold (default: 1)",
+)
+@click.option(
+    "--verbose",
+    "-v",
+    is_flag=True,
+    default=False,
+    help="Enable verbose output",
+)
+def preprocess_kraken(input, output, threads, min_rank, min_reads, verbose):
+    """
+    Preprocess raw Kraken2 kreport files for ML training (metagenomic data).
+
+    Converts Kraken2 kreport format to standardized TSV format.
+    Each input file should be named with SRA ID (e.g., SRR123456.kreport).
+
+    Example:
+        isympred preprocess-kraken -i raw_samples/ -o standardized/ -t 8 -r S
+    """
+    from isympred.ml.preprocess_kreport import preprocess_kreport_samples
+
+    click.echo("=" * 60)
+    click.echo("Metagenomic (Kraken2) Kreport Preprocessing")
+    click.echo("=" * 60)
+    click.echo(f"Input directory:  {input}")
+    click.echo(f"Output directory: {output}")
+    click.echo(f"Threads:          {threads}")
+    click.echo(f"Minimum rank:    {min_rank}")
+    click.echo(f"Minimum reads:    {min_reads}")
+    click.echo("-" * 60)
+
+    try:
+        results_df = preprocess_kreport_samples(
+            input_dir=input,
+            output_dir=output,
+            n_jobs=threads,
+            min_rank=min_rank.upper(),
+            min_reads=min_reads
+        )
+
+        success_count = (results_df['status'] == 'success').sum()
+        warning_count = (results_df['status'] == 'warning').sum()
+        error_count = (results_df['status'] == 'error').sum()
+
+        click.echo("-" * 60)
+        click.echo("Preprocessing completed!")
+        click.echo(f"  Success:  {success_count}")
+        click.echo(f"  Warnings: {warning_count}")
+        click.echo(f"  Errors:   {error_count}")
+
+        if success_count > 0:
+            success_df = results_df[results_df['status'] == 'success']
+            click.echo(f"  Total taxa:      {success_df['output_rows'].sum():,}")
+            click.echo(f"  Avg taxa/sample: {success_df['output_rows'].mean():.1f}")
+            click.echo(f"  Total reads:     {success_df['total_reads'].sum():,}")
+
+        if error_count > 0:
+            click.echo(f"\nErrors encountered:")
+            for _, row in results_df[results_df['status'] == 'error'].head(5).iterrows():
+                click.echo(f"  {row['sample_id']}: {row['error']}")
+
+        click.echo(f"\nOutput directory: {output}")
+
+    except Exception as e:
+        click.echo(f"Error during preprocessing: {e}", err=True)
+        raise click.Abort()
+
+
+@main.command("extract-features")
+@click.option(
+    "--input",
+    "-i",
+    type=click.Path(exists=True),
+    required=True,
+    help="Input directory containing standardized sample files",
+)
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(),
+    required=True,
+    help="Output directory for feature matrices",
+)
+@click.option(
+    "--db",
+    "-d",
+    type=click.Path(exists=True),
+    required=True,
+    help="Path to symbiont database (record_db.tsv)",
+)
+@click.option(
+    "--labels",
+    "-l",
+    type=click.Path(exists=True),
+    required=True,
+    help="Path to prior labels file (key_symbionts.tsv)",
+)
+@click.option(
+    "--threads",
+    "-t",
+    type=int,
+    default=1,
+    help="Number of parallel threads (default: 1, recommended due to ete3)",
+)
+@click.option(
+    "--verbose",
+    "-v",
+    is_flag=True,
+    default=False,
+    help="Enable verbose output",
+)
+def extract_features(input, output, db, labels, threads, verbose):
+    """
+    Extract features from standardized samples using RecordPredictor.
+
+    Generates feature matrices for ML training, including:
+    - CLR_Abundance, Match_Level_Score, Host_Match_Weight_Max
+    - Evidence_Level_Max, Adjusted_Score_Max, DB_Literature_Count
+    - Shannon_Index, Rank_By_Abundance
+
+    Example:
+        isympred extract-features -i standardized/ -o features/ -d record_db.tsv -l labels.tsv
+    """
+    from isympred.ml.extract_features import extract_features_batch
+
+    click.echo("=" * 60)
+    click.echo("Feature Extraction")
+    click.echo("=" * 60)
+    click.echo(f"Input directory:  {input}")
+    click.echo(f"Output directory: {output}")
+    click.echo(f"Database:         {db}")
+    click.echo(f"Labels:           {labels}")
+    click.echo(f"Threads:          {threads}")
+    click.echo("-" * 60)
+
+    try:
+        results_df = extract_features_batch(
+            input_dir=input,
+            output_dir=output,
+            db_path=db,
+            prior_labels_path=labels,
+            n_jobs=threads
+        )
+
+        success_count = (results_df['status'] == 'success').sum()
+        no_features_count = (results_df['status'] == 'no_features').sum()
+        error_count = (results_df['status'] == 'error').sum()
+
+        click.echo("-" * 60)
+        click.echo("Feature extraction completed!")
+        click.echo(f"  Success:     {success_count}")
+        click.echo(f"  No features: {no_features_count}")
+        click.echo(f"  Errors:      {error_count}")
+
+        if success_count > 0:
+            success_df = results_df[results_df['status'] == 'success']
+            click.echo(f"  Total taxon-function pairs: {success_df['feature_count'].sum():,}")
+
+        if error_count > 0:
+            click.echo(f"\nErrors (first 5):")
+            for _, row in results_df[results_df['status'] == 'error'].head(5).iterrows():
+                click.echo(f"  {row['sra_id']}: {row['error']}")
+
+        click.echo(f"\nOutput directory: {output}")
+
+    except Exception as e:
+        click.echo(f"Error during feature extraction: {e}", err=True)
+        raise click.Abort()
+
+
+@main.command("merge-labels")
+@click.option(
+    "--features",
+    "-f",
+    type=click.Path(exists=True),
+    required=True,
+    help="Input directory containing feature matrix files (*_feature_matrix.tsv)",
+)
+@click.option(
+    "--labels",
+    "-l",
+    type=click.Path(exists=True),
+    required=True,
+    help="Path to prior labels file (key_symbionts.tsv)",
+)
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(),
+    required=True,
+    help="Output path for merged training data (merged_training_data.tsv)",
+)
+def merge_labels(features, labels, output):
+    """
+    Merge feature matrices and assign PU labels.
+
+    Combines all sample feature matrices and assigns Positive (P) or
+    Unlabeled (U) labels based on prior annotations.
+
+    Example:
+        isympred merge-labels -f features/ -l labels.tsv -o merged_data.tsv
+    """
+    from isympred.ml.merge_and_label import merge_and_label
+
+    click.echo("=" * 60)
+    click.echo("Merge and Label")
+    click.echo("=" * 60)
+    click.echo(f"Features directory: {features}")
+    click.echo(f"Labels file:         {labels}")
+    click.echo(f"Output file:         {output}")
+    click.echo("-" * 60)
+
+    try:
+        merged_df = merge_and_label(
+            features_dir=features,
+            prior_labels_path=labels,
+            output_path=output
+        )
+
+        total_rows = len(merged_df)
+        positive_count = (merged_df['Label'] == 1).sum()
+        unlabeled_count = (merged_df['Label'] == 0).sum()
+
+        click.echo("-" * 60)
+        click.echo("Merge and label completed!")
+        click.echo(f"  Total pairs:    {total_rows:,}")
+        click.echo(f"  Positive (P):   {positive_count:,} ({100*positive_count/total_rows:.2f}%)")
+        click.echo(f"  Unlabeled (U):  {unlabeled_count:,} ({100*unlabeled_count/total_rows:.2f}%)")
+        click.echo(f"\nOutput file: {output}")
+
+    except Exception as e:
+        click.echo(f"Error during merge: {e}", err=True)
+        raise click.Abort()
+
+
+# =============================================================================
 # PU Learning Commands
 # =============================================================================
 
