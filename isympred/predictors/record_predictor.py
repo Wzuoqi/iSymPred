@@ -749,7 +749,16 @@ class RecordPredictor:
 
         return genus, species
 
-    def predict(self, input_table_path, output_path):
+    def predict(self, input_table_path, output_path, exclude_dois=None):
+        """
+        Execute symbiont function prediction.
+
+        Args:
+            input_table_path: Path to standardized input file (Taxon | Abundance)
+            output_path: Output file prefix
+            exclude_dois: Set of DOI strings to exclude from database queries.
+                         Used for leave-one-DOI-out validation to avoid label leakage.
+        """
         print(f"Reading input OTU table from {input_table_path}...")
         input_df = pd.read_csv(input_table_path, sep='\t')
 
@@ -874,6 +883,13 @@ class RecordPredictor:
                 # 'other' 是一个特殊的兜底标签，不具有明确的功能含义，在预测中排除
                 if func_name.lower() == 'other':
                     continue
+
+                # === [Leave-One-DOI-Out] 排除指定 DOI 的记录 ===
+                # 用于验证：避免使用生成该标签的文献记录来计算特征
+                if exclude_dois:
+                    rec_doi = str(rec.get('evidence', '')).strip()
+                    if rec_doi in exclude_dois:
+                        continue  # 跳过来自被排除 DOI 的记录
 
                 db_host = str(rec.get('host', 'General'))
                 db_host_order = str(rec.get('host_order', '*'))

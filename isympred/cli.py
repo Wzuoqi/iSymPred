@@ -400,13 +400,26 @@ def preprocess_kraken(input, output, threads, min_rank, min_reads, verbose):
     help="Number of parallel threads (default: 1, recommended due to ete3)",
 )
 @click.option(
+    "--probabilistic",
+    "-p",
+    is_flag=True,
+    default=False,
+    help="Use probabilistic framework (Phylogenetic Decay + Noisy-OR) instead of legacy scoring",
+)
+@click.option(
+    "--doi-exclusion-map",
+    type=click.Path(exists=True),
+    default=None,
+    help="Path to pickle file containing DOI exclusion map for leave-one-DOI-out validation",
+)
+@click.option(
     "--verbose",
     "-v",
     is_flag=True,
     default=False,
     help="Enable verbose output",
 )
-def extract_features(input, output, db, labels, threads, verbose):
+def extract_features(input, output, db, labels, threads, probabilistic, doi_exclusion_map, verbose):
     """
     Extract features from standardized samples using RecordPredictor.
 
@@ -417,8 +430,24 @@ def extract_features(input, output, db, labels, threads, verbose):
 
     Example:
         isympred extract-features -i standardized/ -o features/ -d record_db.tsv -l labels.tsv
+
+    For probabilistic framework:
+        isympred extract-features -i standardized/ -o features/ -d record_db.tsv -l labels.tsv --probabilistic
+
+    For leave-one-DOI-out validation (to avoid label leakage):
+        isympred extract-features -i standardized/ -o features/ -d record_db.tsv -l labels.tsv --doi-exclusion-map doi_map.pkl
     """
+    import pickle
     from isympred.ml.extract_features import extract_features_batch
+
+    mode_str = "PROBABILISTIC (Phylogenetic Decay + Noisy-OR)" if probabilistic else "LEGACY (Score-based)"
+
+    # Load DOI exclusion map if provided
+    doi_map = None
+    if doi_exclusion_map:
+        with open(doi_exclusion_map, 'rb') as f:
+            doi_map = pickle.load(f)
+        click.echo(f"[Info] Loaded DOI exclusion map with {len(doi_map)} entries")
 
     click.echo("=" * 60)
     click.echo("Feature Extraction")
@@ -428,6 +457,8 @@ def extract_features(input, output, db, labels, threads, verbose):
     click.echo(f"Database:         {db}")
     click.echo(f"Labels:           {labels}")
     click.echo(f"Threads:          {threads}")
+    click.echo(f"Mode:             {mode_str}")
+    click.echo(f"DOI Exclusion:    {'Enabled' if doi_map else 'Disabled'}")
     click.echo("-" * 60)
 
     try:
@@ -436,7 +467,9 @@ def extract_features(input, output, db, labels, threads, verbose):
             output_dir=output,
             db_path=db,
             prior_labels_path=labels,
-            n_jobs=threads
+            n_jobs=threads,
+            use_probabilistic=probabilistic,
+            doi_exclusion_map=doi_map
         )
 
         success_count = (results_df['status'] == 'success').sum()
@@ -487,7 +520,19 @@ def extract_features(input, output, db, labels, threads, verbose):
     required=True,
     help="Output path for merged training data (merged_training_data.tsv)",
 )
-def merge_labels(features, labels, output):
+@click.option(
+    "--build-doi-map",
+    is_flag=True,
+    default=False,
+    help="Build and save DOI exclusion map for leave-one-DOI-out validation",
+)
+@click.option(
+    "--doi-map-output",
+    type=click.Path(),
+    default=None,
+    help="Output path for DOI exclusion map pickle file (used with --build-doi-map)",
+)
+def merge_labels(features, labels, output, build_doi_map, doi_map_output):
     """
     Merge feature matrices and assign PU labels.
 
@@ -496,8 +541,11 @@ def merge_labels(features, labels, output):
 
     Example:
         isympred merge-labels -f features/ -l labels.tsv -o merged_data.tsv
+
+    To build DOI exclusion map for leave-one-DOI-out validation:
+        isympred merge-labels -f features/ -l labels.tsv -o merged_data.tsv --build-doi-map --doi-map-output doi_exclusion_map.pkl
     """
-    from isympred.ml.merge_and_label import merge_and_label
+    from isympred.ml.merge_and_label import merge_and_label, build_doi_exclusion_map
 
     click.echo("=" * 60)
     click.echo("Merge and Label")
@@ -505,6 +553,8 @@ def merge_labels(features, labels, output):
     click.echo(f"Features directory: {features}")
     click.echo(f"Labels file:         {labels}")
     click.echo(f"Output file:         {output}")
+    if build_doi_map:
+        click.echo(f"DOI Map:            Will be generated")
     click.echo("-" * 60)
 
     try:
@@ -513,6 +563,12 @@ def merge_labels(features, labels, output):
             prior_labels_path=labels,
             output_path=output
         )
+
+        # Build DOI exclusion map if requested
+        if build_doi_map:
+            doi_output_path = doi_map_output or output.replace('.tsv', '_doi_map.pkl')
+            doi_map = build_doi_exclusion_map(prior_labels_path, doi_output_path)
+            click.echo(f"DOI exclusion map saved to: {doi_output_path}")
 
         total_rows = len(merged_df)
         positive_count = (merged_df['Label'] == 1).sum()

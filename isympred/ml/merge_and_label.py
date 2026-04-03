@@ -24,6 +24,7 @@ Usage:
 import os
 import re
 import argparse
+import pickle
 import pandas as pd
 from pathlib import Path
 from collections import defaultdict
@@ -52,7 +53,8 @@ def load_prior_labels(prior_labels_path):
         'host': None,
         'symbiont': None,
         'function': None,
-        'record_id': None
+        'record_id': None,
+        'doi': None
     }
 
     for col in df.columns:
@@ -67,6 +69,8 @@ def load_prior_labels(prior_labels_path):
             col_mapping['function'] = col
         elif 'record' in col_lower:
             col_mapping['record_id'] = col
+        elif 'doi' in col_lower:
+            col_mapping['doi'] = col
 
     print(f"[Info] Column mapping: {col_mapping}")
 
@@ -80,6 +84,7 @@ def load_prior_labels(prior_labels_path):
         functions_raw = str(row[col_mapping['function']]).strip()
         host = str(row[col_mapping['host']]).strip() if col_mapping['host'] else ''
         record_id = str(row[col_mapping['record_id']]).strip() if col_mapping['record_id'] else ''
+        doi = str(row[col_mapping['doi']]).strip() if col_mapping['doi'] else ''
 
         # Normalize symbiont name (lowercase, remove strain info)
         symbiont_normalized = normalize_symbiont_name(symbiont)
@@ -94,6 +99,7 @@ def load_prior_labels(prior_labels_path):
             label_info[key] = {
                 'host': host,
                 'record_id': record_id,
+                'doi': doi,
                 'original_symbiont': symbiont,
                 'original_function': func
             }
@@ -104,6 +110,93 @@ def load_prior_labels(prior_labels_path):
     print(f"[Info] Unique Functions: {len(set(k[2] for k in positive_labels))}")
 
     return positive_labels, label_info
+
+
+def build_doi_exclusion_map(prior_labels_path, output_path=None):
+    """
+    Build DOI exclusion map for leave-one-DOI-out validation.
+
+    建立 (sra_id, symbiont_norm, func_norm) → set(DOIs) 的映射
+    用于特征提取时排除对应 DOI 的记录，避免标签泄露
+
+    Args:
+        prior_labels_path: Path to prior labels file
+        output_path: Optional path to save the DOI map as pickle
+
+    Returns:
+        dict: {(sra_id, symbiont_norm, func_norm): set([doi1, doi2, ...])}
+    """
+    df = pd.read_csv(prior_labels_path, sep='\t')
+
+    # Identify columns
+    col_mapping = {
+        'sra_id': None,
+        'symbiont': None,
+        'function': None,
+        'doi': None
+    }
+
+    for col in df.columns:
+        col_lower = col.lower().replace(' ', '_')
+        if 'sra' in col_lower:
+            col_mapping['sra_id'] = col
+        elif 'symbiont' in col_lower:
+            col_mapping['symbiont'] = col
+        elif 'function' in col_lower or 'tag' in col_lower:
+            col_mapping['function'] = col
+        elif 'doi' in col_lower:
+            col_mapping['doi'] = col
+
+    doi_map = defaultdict(set)
+
+    for _, row in df.iterrows():
+        sra_id = str(row[col_mapping['sra_id']]).strip()
+        symbiont = normalize_symbiont_name(row[col_mapping['symbiont']])
+        functions_raw = str(row[col_mapping['function']]).strip()
+        doi = str(row[col_mapping['doi']]).strip() if col_mapping['doi'] else ''
+
+        if not doi or doi.lower() in ['nan', 'none', '', '-']:
+            continue
+
+        functions = [f.strip() for f in functions_raw.split(',') if f.strip()]
+        for func in functions:
+            func_norm = func.strip().lower()
+            key = (sra_id, symbiont, func_norm)
+            doi_map[key].add(doi)
+
+    print(f"[Info] Built DOI exclusion map with {len(doi_map)} entries")
+    total_dois = sum(len(v) for v in doi_map.values())
+    print(f"[Info] Total DOI references: {total_dois}")
+    unique_dois = set()
+    for dois in doi_map.values():
+        unique_dois.update(dois)
+    print(f"[Info] Unique DOIs: {len(unique_dois)}")
+
+    # Save to pickle if output path provided
+    if output_path:
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(output_path, 'wb') as f:
+            pickle.dump(dict(doi_map), f)
+        print(f"[Info] DOI exclusion map saved to: {output_path}")
+
+    return dict(doi_map)
+
+
+def load_doi_exclusion_map(pkl_path):
+    """
+    Load DOI exclusion map from pickle file.
+
+    Args:
+        pkl_path: Path to pickle file
+
+    Returns:
+        dict: {(sra_id, symbiont_norm, func_norm): set([doi1, doi2, ...])}
+    """
+    with open(pkl_path, 'rb') as f:
+        doi_map = pickle.load(f)
+    print(f"[Info] Loaded DOI exclusion map with {len(doi_map)} entries")
+    return doi_map
 
 
 def normalize_symbiont_name(name):

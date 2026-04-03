@@ -25,6 +25,7 @@ Usage:
 import os
 import sys
 import argparse
+import pickle
 import pandas as pd
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -33,6 +34,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from isympred.predictors.record_predictor import RecordPredictor
+from isympred.predictors.record_predictor_probabilistic import RecordPredictorProbabilistic
 
 
 def load_host_mapping(prior_labels_path):
@@ -84,12 +86,12 @@ def process_single_sample(args):
     Process a single sample file.
 
     Args:
-        args: tuple of (input_path, output_dir, db_path, host)
+        args: tuple of (input_path, output_dir, db_path, host, use_probabilistic, doi_exclusion_map)
 
     Returns:
         dict: Processing result
     """
-    input_path, output_dir, db_path, host = args
+    input_path, output_dir, db_path, host, use_probabilistic, doi_exclusion_map = args
     input_path = Path(input_path)
     output_dir = Path(output_dir)
 
@@ -101,32 +103,61 @@ def process_single_sample(args):
         'status': 'success',
         'error': None,
         'host': host,
-        'feature_count': 0
+        'feature_count': 0,
+        'mode': 'probabilistic' if use_probabilistic else 'legacy'
     }
 
-    try:
-        # Initialize predictor (without host DB, using ete3)
-        predictor = RecordPredictor(
-            db_path=db_path,
-            host_db_path=None,
-            user_host=host,
-            leaf_only=False
-        )
+    # 获取该样本需要排除的 DOIs
+    exclude_dois = None
+    if doi_exclusion_map and sra_id in doi_exclusion_map:
+        exclude_dois = doi_exclusion_map[sra_id]
 
+    try:
         # Output path (use SRA ID as prefix)
         output_prefix = output_dir / sra_id
 
-        # Run prediction
-        predictor.predict(str(input_path), str(output_prefix))
+        if use_probabilistic:
+            # === 使用新的概率推断框架 ===
+            predictor = RecordPredictorProbabilistic(
+                db_path=db_path,
+                user_host=host,
+                leaf_only=False
+            )
 
-        # Check if feature matrix was generated
-        feature_matrix_path = output_dir / f"{sra_id}_feature_matrix.tsv"
-        if feature_matrix_path.exists():
-            df = pd.read_csv(feature_matrix_path, sep='\t')
-            result['feature_count'] = len(df)
+            # Run prediction with feature matrix output (传递 DOI 排除参数)
+            pred_result = predictor.predict(
+                str(input_path),
+                str(output_prefix),
+                output_feature_matrix=True,
+                exclude_dois=exclude_dois
+            )
+
+            # Check if feature matrix was generated
+            if pred_result and pred_result.get('feature_matrix') is not None:
+                result['feature_count'] = len(pred_result['feature_matrix'])
+            else:
+                result['status'] = 'no_features'
+                result['error'] = 'No feature matrix generated (no matches found)'
         else:
-            result['status'] = 'no_features'
-            result['error'] = 'No feature matrix generated (no matches found)'
+            # === 使用旧的评分框架 ===
+            predictor = RecordPredictor(
+                db_path=db_path,
+                host_db_path=None,
+                user_host=host,
+                leaf_only=False
+            )
+
+            # Run prediction (传递 DOI 排除参数)
+            predictor.predict(str(input_path), str(output_prefix), exclude_dois=exclude_dois)
+
+            # Check if feature matrix was generated
+            feature_matrix_path = output_dir / f"{sra_id}_feature_matrix.tsv"
+            if feature_matrix_path.exists():
+                df = pd.read_csv(feature_matrix_path, sep='\t')
+                result['feature_count'] = len(df)
+            else:
+                result['status'] = 'no_features'
+                result['error'] = 'No feature matrix generated (no matches found)'
 
     except Exception as e:
         result['status'] = 'error'
@@ -135,7 +166,7 @@ def process_single_sample(args):
     return result
 
 
-def extract_features_batch(input_dir, output_dir, db_path, prior_labels_path=None, n_jobs=1):
+def extract_features_batch(input_dir, output_dir, db_path, prior_labels_path=None, n_jobs=1, use_probabilistic=False, doi_exclusion_map=None):
     """
     Extract features for all samples in batch.
 
@@ -147,6 +178,8 @@ def extract_features_batch(input_dir, output_dir, db_path, prior_labels_path=Non
         db_path: Path to symbiont database
         prior_labels_path: Path to prior labels (for host mapping)
         n_jobs: Number of parallel jobs (default: 1)
+        use_probabilistic: Whether to use the probabilistic framework (default: False)
+        doi_exclusion_map: dict mapping sra_id to set of DOIs to exclude for leave-one-DOI-out validation
 
     Returns:
         pd.DataFrame: Processing summary
@@ -160,13 +193,33 @@ def extract_features_batch(input_dir, output_dir, db_path, prior_labels_path=Non
     if prior_labels_path:
         host_mapping = load_host_mapping(prior_labels_path)
 
-    # Find input files (exclude log files)
-    input_files = [f for f in input_dir.glob("*.tsv") if not f.name.startswith('_')]
+    # Find input files (exclude log files, feature matrices, predictions, etc.)
+    exclude_suffixes = [
+        '_feature_matrix.tsv',
+        '_predictions.tsv',
+        '_functions.tsv',
+        '_match_records.tsv',
+        '_log.tsv',
+        '_extraction_log.tsv'
+    ]
+    input_files = []
+    for f in input_dir.glob("*.tsv"):
+        # Skip files starting with underscore
+        if f.name.startswith('_'):
+            continue
+        # Skip files with output suffixes
+        if any(f.name.endswith(suf) for suf in exclude_suffixes):
+            continue
+        input_files.append(f)
 
+    mode_str = "PROBABILISTIC (Phylogenetic Decay + Noisy-OR)" if use_probabilistic else "LEGACY (Score-based)"
+    doi_excl_str = f"DOI exclusion enabled ({sum(len(v) for v in doi_exclusion_map.values()) if doi_exclusion_map else 0} entries)" if doi_exclusion_map else "No DOI exclusion"
     print(f"Found {len(input_files)} input files")
     print(f"Output directory: {output_dir}")
     print(f"Database: {db_path}")
     print(f"Host mapping available for {len(host_mapping)} samples")
+    print(f"Mode: {mode_str}")
+    print(f"DOI Exclusion: {doi_excl_str}")
     print("-" * 50)
 
     results = []
@@ -181,7 +234,7 @@ def extract_features_batch(input_dir, output_dir, db_path, prior_labels_path=Non
         from contextlib import redirect_stdout
 
         with redirect_stdout(io.StringIO()):
-            result = process_single_sample((input_path, output_dir, db_path, host))
+            result = process_single_sample((input_path, output_dir, db_path, host, use_probabilistic, doi_exclusion_map))
 
         results.append(result)
 
@@ -245,7 +298,7 @@ def main():
         help="Path to symbiont database (record_db.tsv)"
     )
     parser.add_argument(
-        '-p', '--prior-labels',
+        '-l', '--labels',
         help="Path to prior labels file (for host mapping)"
     )
     parser.add_argument(
@@ -254,15 +307,36 @@ def main():
         default=1,
         help="Number of parallel jobs (default: 1, recommended due to ete3)"
     )
+    parser.add_argument(
+        '--probabilistic',
+        action='store_true',
+        default=False,
+        help="Use probabilistic framework (Phylogenetic Decay + Noisy-OR) instead of legacy scoring"
+    )
+    parser.add_argument(
+        '--doi-exclusion-map',
+        type=str,
+        default=None,
+        help="Path to pickle file containing DOI exclusion map for leave-one-DOI-out validation"
+    )
 
     args = parser.parse_args()
+
+    # Load DOI exclusion map if provided
+    doi_exclusion_map = None
+    if args.doi_exclusion_map:
+        with open(args.doi_exclusion_map, 'rb') as f:
+            doi_exclusion_map = pickle.load(f)
+        print(f"[Info] Loaded DOI exclusion map with {len(doi_exclusion_map)} entries")
 
     extract_features_batch(
         args.input_dir,
         args.output_dir,
         args.db,
-        args.prior_labels,
-        args.jobs
+        args.labels,
+        args.jobs,
+        args.probabilistic,
+        doi_exclusion_map
     )
 
 

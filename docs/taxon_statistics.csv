@@ -1,0 +1,231 @@
+Taxon,Total,P,U,Function_Count,P_Ratio%,Functions
+Staphylococcus (sp.),7618,0.0,7618,11,0.0,"B vitamin supplementation, amino acid provision, antimicrobial activity, carbohydrate metabolism, detoxification enzymes, digestive enzymes, lipase, pathogen resistance, pesticide metabolization, plastic degration, protein degradation"
+Stenotrophomonas (sp.),6954,25.0,6929,11,0.36,"amino acid provision, antimicrobial activity, cellulose hydrolysis, chemical biosynthesis, detoxification enzymes, lipase, pathogen resistance, pesticide metabolization, plant defense modulation, plastic degration, reproductive manipulation"
+Acinetobacter (sp.),6534,73.0,6461,12,1.12,"antimicrobial activity, cellulose hydrolysis, detoxification enzymes, developmental modulation, fertility, immune priming, pathogen resistance, pesticide metabolization, plant defense modulation, plastic degration, reproductive manipulation, semiochemical biosynthesis"
+Pseudomonas (sp.),6435,82.0,6353,19,1.27,"amino acid provision, antimicrobial activity, cellulose hydrolysis, chemical biosynthesis, detoxification enzymes, feeding habit alteration, fertility, growth regulation, natural enemy resistance, nitrogen fixation, nutrient provision, pathogen resistance, pesticide metabolization, plant defense modulation, plastic degration, reproductive manipulation, semiochemical biosynthesis, temparature adaptation, toxin production"
+Corynebacterium (sp.),5849,0.0,5849,4,0.0,"detoxification enzymes, lipase, natural enemy resistance, pesticide metabolization"
+Methylobacterium (sp.),5768,0.0,5768,3,0.0,"cellulose hydrolysis, nitrogen fixation, pathogen resistance"
+Serratia (sp.),5372,41.0,5331,22,0.76,"B vitamin supplementation, amino acid provision, antimicrobial activity, carbohydrate metabolism, cellulose hydrolysis, chemical biosynthesis, chitin degradation, detoxification enzymes, developmental modulation, fertility, immune priming, natural enemy resistance, nutrient provision, pathogen resistance, pesticide metabolization, plant defense modulation, plastic degration, semiochemical biosynthesis, stress resistance, toxin production, virus interaction, xylan hydrolysis"
+Pantoea (sp.),4732,18.0,4714,17,0.38,"amino acid provision, antimicrobial activity, carbohydrate metabolism, cellulose hydrolysis, detoxification enzymes, developmental modulation, fertility, growth regulation, lifespan modulation, nutrient provision, pathogen interaction, pathogen resistance, pesticide metabolization, plant biomass digestion, plant defense modulation, protein degradation, vitamin supplementation"
+Sphingomonas (sp.),4466,42.0,4424,2,0.94,"feeding habit alteration, pesticide metabolization"
+Rhodococcus (sp.),4444,1.0,4443,5,0.02,"B vitamin supplementation, antimicrobial activity, fertility, growth regulation, plastic degration"
+Sphingobacterium (sp.),4337,0.0,4337,4,0.0,"antimicrobial activity, chemical biosynthesis, pathogen resistance, plant defense modulation"
+Aeromonas (sp.),4303,3.0,4300,6,0.07,"carbohydrate metabolism, cellulose hydrolysis, developmental modulation, pectin hydrolysis, plastic degration, xylan hydrolysis"
+Lactococcus (sp.),4199,82.0,4117,13,1.95,"carbohydrate metabolism, carbohydrates enzymes, cellulose hydrolysis, chemical biosynthesis, chitin degradation, detoxification enzymes, growth regulation, lipase, nutrient provision, pesticide metabolization, plastic degration, probiotic, xylan hydrolysis"
+Burkholderia (sp.),4078,293.0,3785,13,7.18,"B vitamin supplementation, amino acid provision, antimicrobial activity, chemical biosynthesis, developmental modulation, fertility, growth regulation, immune priming, nitrogen fixation, nutrient provision, pathogen resistance, pesticide metabolization, vitamin supplementation"
+Bifidobacterium (sp.),3822,308.0,3514,3,8.06,"carbohydrate metabolism, detoxification enzymes, developmental modulation"
+Streptomyces (sp.),3820,0.0,3820,3,0.0,"antimicrobial activity, cellulose hydrolysis, plant biomass digestion"
+Lactobacillus (sp.),3796,35.0,3761,10,0.92,"amino acid provision, antimicrobial activity, carbohydrate metabolism, detoxification enzymes, fertility, growth regulation, learning and memory capacity, pesticide metabolization, plant secondary metabolites, stress resistance"
+Proteus (sp.),3552,2.0,3550,7,0.06,"antiviral activity, carbohydrate metabolism, cellulose hydrolysis, natural enemy resistance, pectin hydrolysis, toxin production, xylan hydrolysis"
+Microbacterium (sp.),3431,2.0,3429,4,0.06,"cellulose hydrolysis, developmental modulation, pesticide metabolization, plastic degration"
+Streptococcus (sp.),3401,0.0,3401,2,0.0,"antimicrobial activity, digestive enzymes"
+Bacteroides (sp.),3086,80.0,3006,4,2.59,"digestive enzymes, male killing, parthenogenesis, stress resistance"
+Bacillus (sp.),3043,0.0,3043,20,0.0,"amino acid provision, antimicrobial activity, antiviral activity, carbohydrate metabolism, cellulose hydrolysis, chemical biosynthesis, chitin degradation, detoxification enzymes, developmental modulation, digestive enzymes, fertility, growth regulation, lipase, nutrient provision, pathogen resistance, pectin hydrolysis, pesticide metabolization, plastic degration, toxin production, xylan hydrolysis"
+Enterococcus (sp.),2785,50.0,2735,13,1.8,"amino acid provision, antimicrobial activity, carbohydrate metabolism, cellulose hydrolysis, detoxification enzymes, digestive enzymes, growth regulation, immune priming, pesticide metabolization, plant biomass digestion, plastic degration, probiotic, semiochemical biosynthesis"
+Rickettsia (sp.),2683,0.0,2683,10,0.0,"cytoplasmic incompatibility, fertility, growth regulation, male killing, natural enemy resistance, parthenogenesis, pathogen interaction, reproductive manipulation, temparature adaptation, virus interaction"
+Caballeronia (sp.),2632,0.0,2632,3,0.0,"fertility, growth regulation, pathogen resistance"
+Paenibacillus (sp.),2595,0.0,2595,4,0.0,"antimicrobial activity, cellulose hydrolysis, detoxification enzymes, developmental modulation"
+Arthrobacter (sp.),2336,0.0,2336,4,0.0,"antimicrobial activity, fertility, growth regulation, pesticide metabolization"
+Pseudonocardia (sp.),2304,470.0,1834,2,20.4,"antimicrobial activity, chemical biosynthesis"
+Turicibacter (sp.),2164,18.0,2146,2,0.83,"cellulose hydrolysis, xylan hydrolysis"
+Morganella (sp.),2105,0.0,2105,4,0.0,"antimicrobial activity, fertility, nitrogen fixation, semiochemical biosynthesis"
+Wolbachia (sp.),2079,170.0,1909,19,8.18,"B vitamin supplementation, antiviral activity, cytoplasmic incompatibility, developmental modulation, digestive enzymes, feminization, fertility, immune priming, learning and memory capacity, male killing, natural enemy resistance, nutrient provision, parthenogenesis, pathogen resistance, pesticide metabolization, protein degradation, reproductive manipulation, temparature adaptation, virus interaction"
+Enterobacter (sp.),2066,24.0,2042,23,1.16,"amino acid provision, antimicrobial activity, carbohydrate metabolism, carbohydrates enzymes, cellulose hydrolysis, chemical biosynthesis, detoxification enzymes, fertility, growth regulation, immune priming, lifespan modulation, nitrogen fixation, nutrient provision, pathogen resistance, pectin hydrolysis, pesticide metabolization, plant biomass digestion, plant defense modulation, plastic degration, probiotic, semiochemical biosynthesis, stress resistance, xylan hydrolysis"
+Buchnera (sp.),2033,29.0,2004,4,1.43,"B vitamin supplementation, amino acid provision, nutrient provision, pesticide metabolization"
+Weissella (sp.),1971,0.0,1971,2,0.0,"carbohydrate metabolism, semiochemical biosynthesis"
+Klebsiella (sp.),1801,5.0,1796,19,0.28,"B vitamin supplementation, amino acid provision, antimicrobial activity, carbohydrate metabolism, carbohydrates enzymes, cellulose hydrolysis, detoxification enzymes, developmental modulation, fertility, growth regulation, immune priming, lipase, nitrogen fixation, pectin hydrolysis, plant defense modulation, plastic degration, semiochemical biosynthesis, temparature adaptation, xylan hydrolysis"
+Nocardioides (sp.),1750,0.0,1750,1,0.0,detoxification enzymes
+Brevibacterium (sp.),1733,0.0,1733,2,0.0,"cellulose hydrolysis, lipase"
+Mammaliicoccus (sp.),1694,44.0,1650,2,2.6,"antimicrobial activity, fungal farming"
+Comamonas (sp.),1665,0.0,1665,1,0.0,immune priming
+Mycobacterium (sp.),1600,0.0,1600,1,0.0,antimicrobial activity
+Novosphingobium (sp.),1573,0.0,1573,1,0.0,digestive enzymes
+Asaia (sp.),1572,8.0,1564,7,0.51,"amino acid provision, antiviral activity, developmental modulation, growth regulation, nutrient provision, pathogen resistance, pesticide metabolization"
+Arsenophonus (sp.),1561,13.0,1548,10,0.83,"B vitamin supplementation, amino acid provision, developmental modulation, digestive enzymes, feeding habit alteration, fertility, growth regulation, male killing, pesticide metabolization, reproductive manipulation"
+Dysgonomonas (sp.),1558,44.0,1514,2,2.82,"digestive enzymes, plastic degration"
+Vibrio (sp.),1440,2.0,1438,2,0.14,"carbohydrate metabolism, cellulose hydrolysis"
+Acetobacter (sp.),1410,0.0,1410,2,0.0,"carbohydrate metabolism, fertility"
+Chryseobacterium (sp.),1407,0.0,1407,1,0.0,developmental modulation
+Bombella (sp.),1402,5.0,1397,3,0.36,"antimicrobial activity, antiviral activity, developmental modulation"
+Carnobacterium (sp.),1376,0.0,1376,5,0.0,"amino acid provision, cellulose hydrolysis, detoxification enzymes, plant biomass digestion, probiotic"
+Snodgrassella alvi,1356,32.0,1324,2,2.36,"carbohydrate metabolism, stress resistance"
+Providencia (sp.),1337,122.0,1215,4,9.12,"developmental modulation, growth regulation, reproductive manipulation, semiochemical biosynthesis"
+Blautia (sp.),1274,48.0,1226,1,3.77,stress resistance
+Achromobacter (sp.),1256,0.0,1256,1,0.0,plastic degration
+Apibacter (sp.),1256,56.0,1200,2,4.46,"carbohydrate metabolism, detoxification enzymes"
+Gilliamella (sp.),1248,0.0,1248,6,0.0,"antimicrobial activity, carbohydrate metabolism, chemical biosynthesis, detoxification enzymes, immune priming, learning and memory capacity"
+Klebsiella pneumoniae,1246,0.0,1246,5,0.0,"carbohydrate metabolism, cellulose hydrolysis, pectin hydrolysis, plastic degration, xylan hydrolysis"
+Escherichia (sp.),1197,0.0,1197,2,0.0,"immune priming, semiochemical biosynthesis"
+Enterococcus faecalis,1195,0.0,1195,8,0.0,"antimicrobial activity, detoxification enzymes, digestive enzymes, growth regulation, immune priming, pesticide metabolization, plant biomass digestion, probiotic"
+Pectobacterium (sp.),1143,28.0,1115,1,2.45,cellulose hydrolysis
+Photorhabdus (sp.),1130,0.0,1130,3,0.0,"antimicrobial activity, chemical biosynthesis, toxin production"
+Lactococcus lactis,1117,0.0,1117,7,0.0,"carbohydrate metabolism, carbohydrates enzymes, growth regulation, lipase, nutrient provision, pesticide metabolization, probiotic"
+Ochrobactrum (sp.),1068,0.0,1068,2,0.0,"antimicrobial activity, reproductive manipulation"
+Spiroplasma (sp.),1019,34.0,985,9,3.34,"B vitamin supplementation, cytoplasmic incompatibility, digestive enzymes, male killing, natural enemy resistance, pathogen resistance, plastic degration, reproductive manipulation, toxin production"
+Bradyrhizobium (sp.),1001,4.0,997,1,0.4,nitrogen fixation
+Enterobacter cloacae,995,0.0,995,8,0.0,"amino acid provision, detoxification enzymes, fertility, growth regulation, lifespan modulation, nutrient provision, plant biomass digestion, stress resistance"
+Carnobacterium maltaromaticum,988,9.0,979,4,0.91,"amino acid provision, cellulose hydrolysis, detoxification enzymes, plant biomass digestion"
+Proteus vulgaris,985,2.0,983,6,0.2,"carbohydrate metabolism, cellulose hydrolysis, natural enemy resistance, pectin hydrolysis, toxin production, xylan hydrolysis"
+Psychrobacter (sp.),910,1.0,909,1,0.11,temparature adaptation
+Rahnella (sp.),907,0.0,907,3,0.0,"detoxification enzymes, pathogen resistance, xylan hydrolysis"
+Shewanella (sp.),907,2.0,905,1,0.22,fertility
+Citrobacter freundii,903,0.0,903,11,0.0,"antimicrobial activity, carbohydrate metabolism, cellulose hydrolysis, chemical biosynthesis, growth regulation, immune priming, pathogen resistance, pectin hydrolysis, pesticide metabolization, semiochemical biosynthesis, xylan hydrolysis"
+Enterobacter ludwigii,900,0.0,900,4,0.0,"antimicrobial activity, chemical biosynthesis, immune priming, pathogen resistance"
+Lactiplantibacillus (sp.),898,0.0,898,1,0.0,growth regulation
+Klebsiella oxytoca,880,0.0,880,9,0.0,"carbohydrate metabolism, carbohydrates enzymes, cellulose hydrolysis, detoxification enzymes, growth regulation, nitrogen fixation, pathogen resistance, plastic degration, semiochemical biosynthesis"
+Micrococcus (sp.),868,0.0,868,1,0.0,cellulose hydrolysis
+Agrobacterium (sp.),863,0.0,863,1,0.0,growth regulation
+Variovorax (sp.),837,0.0,837,1,0.0,nutrient provision
+Lachnospira (sp.),832,0.0,832,1,0.0,carbohydrate metabolism
+Snodgrassella (sp.),795,0.0,795,3,0.0,"carbohydrate metabolism, growth regulation, immune priming"
+Actinomyces (sp.),794,1.0,793,1,0.13,digestive enzymes
+Citrobacter (sp.),773,0.0,773,11,0.0,"antimicrobial activity, carbohydrate metabolism, cellulose hydrolysis, digestive enzymes, immune priming, pectin hydrolysis, pesticide metabolization, plant defense modulation, plastic degration, semiochemical biosynthesis, xylan hydrolysis"
+Gordonia (sp.),758,0.0,758,1,0.0,detoxification enzymes
+Staphylococcus gallinarum,755,0.0,755,4,0.0,"B vitamin supplementation, amino acid provision, antimicrobial activity, carbohydrate metabolism"
+Enterobacter asburiae,738,9.0,729,5,1.22,"amino acid provision, detoxification enzymes, growth regulation, plant biomass digestion, plastic degration"
+Priestia (sp.),723,0.0,723,1,0.0,carbohydrate metabolism
+Leucobacter (sp.),720,0.0,720,1,0.0,antimicrobial activity
+Morganella morganii,706,0.0,706,4,0.0,"antimicrobial activity, fertility, nitrogen fixation, semiochemical biosynthesis"
+Serratia marcescens,705,12.0,693,10,1.7,"antimicrobial activity, chitin degradation, detoxification enzymes, fertility, nutrient provision, pesticide metabolization, plant defense modulation, plastic degration, semiochemical biosynthesis, virus interaction"
+Acinetobacter pittii,702,0.0,702,1,0.0,semiochemical biosynthesis
+Xanthomonas (sp.),696,0.0,696,1,0.0,plastic degration
+Exiguobacterium (sp.),687,0.0,687,3,0.0,"fertility, plastic degration, semiochemical biosynthesis"
+Klebsiella michiganensis,684,0.0,684,3,0.0,"B vitamin supplementation, amino acid provision, temparature adaptation"
+Wigglesworthia (sp.),683,0.0,683,3,0.0,"B vitamin supplementation, chemical biosynthesis, vitamin supplementation"
+Bombilactobacillus (sp.),678,0.0,678,1,0.0,detoxification enzymes
+Clostridium (sp.),667,0.0,667,1,0.0,detoxification enzymes
+Apilactobacillus (sp.),667,0.0,667,1,0.0,pesticide metabolization
+Halomonas (sp.),662,0.0,662,2,0.0,"carbohydrate metabolism, cellulose hydrolysis"
+Stenotrophomonas maltophilia,660,0.0,660,7,0.0,"amino acid provision, antimicrobial activity, cellulose hydrolysis, chemical biosynthesis, pathogen resistance, plastic degration, reproductive manipulation"
+Cellulosimicrobium (sp.),646,0.0,646,2,0.0,"cellulose hydrolysis, plastic degration"
+Kosakonia (sp.),639,0.0,639,2,0.0,"detoxification enzymes, plastic degration"
+Curtobacterium (sp.),629,0.0,629,1,0.0,detoxification enzymes
+Bacillus subtilis,624,0.0,624,9,0.0,"B vitamin supplementation, amino acid provision, antimicrobial activity, cellulose hydrolysis, detoxification enzymes, digestive enzymes, pathogen resistance, pesticide metabolization, protein degradation"
+Pantoea agglomerans,624,0.0,624,3,0.0,"antimicrobial activity, cellulose hydrolysis, developmental modulation"
+Erwinia (sp.),604,0.0,604,7,0.0,"carbohydrate metabolism, cellulose hydrolysis, detoxification enzymes, fertility, growth regulation, nutrient provision, pathogen resistance"
+Glutamicibacter (sp.),601,0.0,601,1,0.0,detoxification enzymes
+Chromobacterium (sp.),598,0.0,598,2,0.0,"antiviral activity, protein degradation"
+Coprococcus (sp.),577,18.0,559,1,3.12,stress resistance
+Francisella (sp.),577,0.0,577,2,0.0,"antimicrobial activity, pathogen resistance"
+Gluconobacter (sp.),570,0.0,570,2,0.0,"semiochemical biosynthesis, virus interaction"
+Zoogloea (sp.),566,1.0,565,1,0.18,nitrogen fixation
+Escherichia coli,558,0.0,558,2,0.0,"immune priming, semiochemical biosynthesis"
+Blattabacterium (sp.),534,0.0,534,4,0.0,"amino acid provision, nitrogen fixation, temparature adaptation, vitamin supplementation"
+Lactobacillus panisapium,508,0.0,508,1,0.0,carbohydrate metabolism
+Nitrosospira (sp.),504,1.0,503,1,0.2,nitrogen fixation
+Xenorhabdus (sp.),500,0.0,500,2,0.0,"immune priming, plant defense modulation"
+Aequitasia (sp.),498,0.0,498,3,0.0,"carbohydrate metabolism, cellulose hydrolysis, chitin degradation"
+Lactobacillus bombicola,488,0.0,488,2,0.0,"detoxification enzymes, stress resistance"
+Gilliamella apicola,481,95.0,386,5,19.75,"antimicrobial activity, carbohydrate metabolism, chemical biosynthesis, immune priming, learning and memory capacity"
+Bifidobacterium asteroides,480,95.0,385,3,19.79,"carbohydrate metabolism, detoxification enzymes, developmental modulation"
+Paludibacter (sp.),473,0.0,473,1,0.0,nitrogen fixation
+Photorhabdus luminescens,468,0.0,468,3,0.0,"antimicrobial activity, chemical biosynthesis, toxin production"
+Portiera (sp.),462,0.0,462,3,0.0,"B vitamin supplementation, amino acid provision, reproductive manipulation"
+Lysinibacillus (sp.),457,0.0,457,1,0.0,cellulose hydrolysis
+Providencia rettgeri,456,0.0,456,2,0.0,"growth regulation, reproductive manipulation"
+Aequitasia blattaphilus,444,0.0,444,3,0.0,"carbohydrate metabolism, cellulose hydrolysis, chitin degradation"
+Tsukamurella (sp.),438,12.0,426,1,2.74,cellulose hydrolysis
+Yersinia (sp.),432,0.0,432,1,0.0,pesticide metabolization
+Pantoea ananatis,428,0.0,428,2,0.0,"pathogen interaction, plant defense modulation"
+Duganella (sp.),423,0.0,423,1,0.0,nutrient provision
+Burkholderia gladioli,420,0.0,420,3,0.0,"antimicrobial activity, chemical biosynthesis, pathogen resistance"
+Amycolatopsis (sp.),397,0.0,397,1,0.0,antimicrobial activity
+Buchnera aphidicola,393,10.0,383,3,2.54,"B vitamin supplementation, amino acid provision, nutrient provision"
+Mammaliicoccus sciuri,392,0.0,392,2,0.0,"antimicrobial activity, fungal farming"
+Staphylococcus xylosus,386,0.0,386,2,0.0,"detoxification enzymes, protein degradation"
+Bacillus pumilus,380,0.0,380,5,0.0,"antimicrobial activity, antiviral activity, cellulose hydrolysis, digestive enzymes, lipase"
+Sodalis glossinidius,374,0.0,374,2,0.0,"immune priming, pathogen resistance"
+Deinococcus (sp.),374,0.0,374,1,0.0,detoxification enzymes
+Wolbachia pipientis,371,2.0,369,3,0.54,"cytoplasmic incompatibility, reproductive manipulation, temparature adaptation"
+Paraclostridium (sp.),371,0.0,371,1,0.0,pesticide metabolization
+Acinetobacter soli,357,0.0,357,1,0.0,pesticide metabolization
+Ignatzschineria (sp.),354,0.0,354,1,0.0,pathogen resistance
+Microbacterium arborescens,353,0.0,353,1,0.0,pesticide metabolization
+Sulcia (sp.),348,0.0,348,2,0.0,"amino acid provision, growth regulation"
+Cedecea (sp.),345,0.0,345,1,0.0,semiochemical biosynthesis
+Pseudomonas aeruginosa,344,0.0,344,2,0.0,"detoxification enzymes, plastic degration"
+Leuconostoc (sp.),334,0.0,334,1,0.0,detoxification enzymes
+Caballeronia jiangsuensis,332,0.0,332,2,0.0,"fertility, growth regulation"
+Listeria (sp.),331,0.0,331,1,0.0,immune priming
+Gordonibacter (sp.),330,0.0,330,2,0.0,"detoxification enzymes, growth regulation"
+Bacillus licheniformis,329,0.0,329,5,0.0,"amino acid provision, cellulose hydrolysis, chitin degradation, growth regulation, pesticide metabolization"
+Rahnella aquatilis,316,0.0,316,2,0.0,"detoxification enzymes, pathogen resistance"
+Dickeya (sp.),315,4.0,311,1,1.27,B vitamin supplementation
+Cronobacter (sp.),310,0.0,310,1,0.0,plastic degration
+Leclercia (sp.),302,0.0,302,1,0.0,pesticide metabolization
+Diaphorobacter (sp.),301,1.0,300,1,0.33,nutrient provision
+Erwinia dacicola,292,0.0,292,1,0.0,detoxification enzymes
+Salmonella (sp.),290,0.0,290,1,0.0,pesticide metabolization
+Liberibacter (sp.),289,0.0,289,1,0.0,plant defense modulation
+Aquitalea (sp.),282,3.0,279,1,1.06,developmental modulation
+Acinetobacter guillouiae,277,0.0,277,1,0.0,antimicrobial activity
+Weissella cibaria,256,0.0,256,2,0.0,"carbohydrate metabolism, semiochemical biosynthesis"
+Arsenophonus nasoniae,254,0.0,254,1,0.0,male killing
+Bombella apis,254,0.0,254,2,0.0,"antimicrobial activity, developmental modulation"
+Staphylococcus warneri,254,0.0,254,1,0.0,plastic degration
+Leclercia adecarboxylata,251,0.0,251,1,0.0,pesticide metabolization
+Francisella tularensis,250,0.0,250,2,0.0,"antimicrobial activity, pathogen resistance"
+Komagataeibacter (sp.),246,0.0,246,1,0.0,semiochemical biosynthesis
+Enterobacter mori,244,0.0,244,1,0.0,growth regulation
+Trabulsiella (sp.),240,0.0,240,1,0.0,cellulose hydrolysis
+Ruminobacter (sp.),240,1.0,239,1,0.42,nitrogen fixation
+Bombilactobacillus bombi,229,0.0,229,1,0.0,detoxification enzymes
+Klebsiella aerogenes,227,0.0,227,1,0.0,plastic degration
+Lampropedia (sp.),223,0.0,223,1,0.0,antimicrobial activity
+Serratia ureilytica,219,0.0,219,1,0.0,natural enemy resistance
+Enterobacter hormaechei,216,0.0,216,1,0.0,plastic degration
+Clavibacter (sp.),210,0.0,210,1,0.0,cellulose hydrolysis
+Corynebacterium variabile,205,0.0,205,1,0.0,detoxification enzymes
+Convivina (sp.),204,0.0,204,2,0.0,"amino acid provision, carbohydrate metabolism"
+Klebsiella electrica,204,0.0,204,1,0.0,nitrogen fixation
+Serratia bockelmannii,203,2.0,201,1,0.99,detoxification enzymes
+Klebsiella variicola,202,0.0,202,1,0.0,cellulose hydrolysis
+Lactobacillus apis,198,0.0,198,1,0.0,antimicrobial activity
+Snodgrassella communis,198,0.0,198,1,0.0,carbohydrate metabolism
+Nardonella (sp.),196,0.0,196,1,0.0,amino acid provision
+Providencia alcalifaciens,192,0.0,192,1,0.0,growth regulation
+Acinetobacter calcoaceticus,184,0.0,184,1,0.0,pesticide metabolization
+Paludibacter propionicigenes,183,0.0,183,1,0.0,nitrogen fixation
+Yokenella (sp.),181,0.0,181,1,0.0,detoxification enzymes
+Lactiplantibacillus plantarum,175,0.0,175,1,0.0,antimicrobial activity
+Lysinibacillus fusiformis,173,0.0,173,1,0.0,cellulose hydrolysis
+Xenorhabdus bovienii,171,0.0,171,1,0.0,plant defense modulation
+Apilactobacillus kunkeei,169,0.0,169,1,0.0,pesticide metabolization
+Trabulsiella guamensis,165,0.0,165,1,0.0,cellulose hydrolysis
+Cedecea lapagei,159,0.0,159,1,0.0,semiochemical biosynthesis
+Rhodococcus rhodnii,156,4.0,152,3,2.56,"B vitamin supplementation, fertility, growth regulation"
+Neokomagataea (sp.),148,0.0,148,1,0.0,chemical biosynthesis
+Rhodobacter (sp.),144,0.0,144,1,0.0,cellulose hydrolysis
+Saccharibacter (sp.),136,0.0,136,1,0.0,digestive enzymes
+Coriobacterium glomerans,134,19.0,115,2,14.18,"detoxification enzymes, growth regulation"
+Bacillus safensis,133,0.0,133,1,0.0,carbohydrate metabolism
+Ignatzschineria indica,132,0.0,132,1,0.0,pathogen resistance
+Comamonas terrigena,126,0.0,126,1,0.0,immune priming
+Convivina intestini,126,0.0,126,1,0.0,amino acid provision
+Burkholderia cepacia,124,0.0,124,2,0.0,"antimicrobial activity, immune priming"
+Bacillus tequilensis,114,0.0,114,1,0.0,cellulose hydrolysis
+Paenibacillus polymyxa,113,0.0,113,1,0.0,cellulose hydrolysis
+Achromobacter xylosoxidans,103,0.0,103,1,0.0,plastic degration
+Azospira (sp.),101,2.0,99,1,1.98,fertility
+Listeria monocytogenes,100,0.0,100,1,0.0,immune priming
+Paenibacillus lactis,100,0.0,100,1,0.0,cellulose hydrolysis
+Ochrobactrum anthropi,98,0.0,98,1,0.0,antimicrobial activity
+Bombella intestini,97,0.0,97,1,0.0,antiviral activity
+Rhodococcus ruber,78,0.0,78,1,0.0,plastic degration
+Stenotrophomonas rhizophila,75,0.0,75,1,0.0,cellulose hydrolysis
+Microbacterium oxydans,75,0.0,75,1,0.0,plastic degration
+Acetobacter malorum,73,0.0,73,1,0.0,fertility
+Streptomyces philanthi,69,0.0,69,1,0.0,antimicrobial activity
+Tanticharoenia (sp.),65,0.0,65,1,0.0,digestive enzymes
+Glutamicibacter halophytocola,64,0.0,64,1,0.0,detoxification enzymes
+Leucobacter aridicollis,61,0.0,61,1,0.0,antimicrobial activity
+Craurococcus (sp.),59,0.0,59,1,0.0,digestive enzymes
+Rhodococcus equi,59,0.0,59,1,0.0,antimicrobial activity
+Caballeronia insecticola,58,0.0,58,1,0.0,growth regulation
+Massilia (sp.),56,0.0,56,1,0.0,nutrient provision
+Microbacterium hominis,50,0.0,50,1,0.0,cellulose hydrolysis
+Arthrobacter nicotinovorans,49,0.0,49,1,0.0,pesticide metabolization
+Streptomyces caniferus,38,0.0,38,1,0.0,chemical biosynthesis
+Streptomyces griseus,36,0.0,36,1,0.0,antimicrobial activity
+Saccharedens versatilis,1,0.0,1,1,0.0,carbohydrate metabolism
+Saccharedens (sp.),1,0.0,1,1,0.0,carbohydrate metabolism
