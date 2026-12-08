@@ -22,7 +22,8 @@ logs/
 ├── 04_host_taxonomy/         # 宿主分类旧文档 (已归档)
 ├── 05_archived/              # 已归档文档
 ├── 06_design_docs/          # 旧设计文档 (已归档)
-└── 07_ml_training/          # 机器学习旧文档 (已归档)
+├── 07_ml_training/          # 机器学习旧文档 (已归档)
+└── 08_algorithm_proposals/  # 备选算法方向提案 (2026-10-18, 7 个方向)
 ```
 
 ---
@@ -37,6 +38,7 @@ logs/
 | [Host_Taxonomy_Logs.md](Host_Taxonomy_Logs.md) | 宿主分类查询 (ete3 迁移) |
 | [ML_Training_Logs.md](ML_Training_Logs.md) | PU Learning 训练方案 |
 | [Version_History.md](Version_History.md) | 完整版本历史 |
+| [08_algorithm_proposals/README.md](08_algorithm_proposals/README.md) | 备选算法方向提案总览 (7 个方向 + 统一评估协议) |
 
 ---
 
