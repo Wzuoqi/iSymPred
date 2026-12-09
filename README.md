@@ -105,3 +105,6 @@ pytest tests/test_record.py -v
 ---
 
 **Version**: 0.1.0 (Alpha)
+
+<!-- worktree-check: 本行为 2026-12-09 在 Git-修正 worktree 的演示修改，验证改动落在 midjuly/Git-修正 分支而非 main -->
+
