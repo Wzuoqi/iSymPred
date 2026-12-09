@@ -7,12 +7,13 @@ Usage::
 Verbs:
     status      Show / check / rewrite the direction registry in lab/README.md
     new         Scaffold a new candidate direction from lab/_template/
-    splits      (Step B) build evaluation fold manifests
-    baselines   (Step B) run the three fixed baselines
-    eval        (Step B) score tables -> metrics.json
-    scoreboard  (Step B) render lab/results/scoreboard.md
+    splits      Build DOI-blocked folds + fold-filtered record_db (Step B1)
+    baselines   (Step B2) run the three fixed baselines -- not implemented yet
+    eval        Score tables -> metrics.json (Step B1)
+    scoreboard  Render lab/results/scoreboard.md (Step B1)
 
-Only the standard library is used so the CLI runs in any environment.
+Only the standard library is used so the CLI runs in any environment;
+pandas/scipy/sklearn imports happen inside the Step B1 verbs.
 """
 
 from __future__ import annotations
@@ -21,12 +22,10 @@ import argparse
 import sys
 from typing import List, Optional
 
-from lab import LAB_ROOT
+from lab import DATA_LAB_ROOT, LAB_ROOT, REPO_ROOT, RESULTS_DIR
 from lab.common import registry, scaffold
 
-STEP_B_HINT = (
-    "该命令属于 Step B（评估基建），尚未实现。当前进度与计划见 lab/README.md。"
-)
+STEP_B2_HINT = "该命令属于 Step B2（基线适配器），尚未实现。进度与计划见 lab/README.md。"
 
 
 def cmd_status(args: argparse.Namespace) -> int:
@@ -80,8 +79,147 @@ def cmd_new(args: argparse.Namespace) -> int:
     return 0
 
 
-def _step_b_stub(args: argparse.Namespace) -> int:  # noqa: ARG001 (unused args)
-    print(f"[未实现] {STEP_B_HINT}", file=sys.stderr)
+def cmd_splits(args: argparse.Namespace) -> int:
+    """Handle ``lab splits``: build DOI-blocked folds (currently the only
+    implemented protocol is doi_blocked_v1)."""
+    from lab.common.assets import (
+        build_function_universe,
+        default_asset_paths,
+        load_function_tag,
+        load_labels,
+        load_record_db,
+        sha256_of_file,
+    )
+    from lab.common.splits import PROTOCOL_DCI, generate_doi_blocked_splits
+
+    if args.protocol != PROTOCOL_DCI:
+        print(
+            f"[FAIL] 协议 {args.protocol!r} 尚未实现；当前仅有 {PROTOCOL_DCI}",
+            file=sys.stderr,
+        )
+        return 1
+
+    paths = default_asset_paths(REPO_ROOT)
+    splits_dir = DATA_LAB_ROOT / "splits" / args.protocol
+    if splits_dir.exists() and any(splits_dir.iterdir()) and not args.force:
+        print(f"[FAIL] 已存在: {splits_dir}（--force 覆盖）", file=sys.stderr)
+        return 1
+
+    import shutil
+
+    if splits_dir.exists():
+        shutil.rmtree(splits_dir)
+
+    record_db = load_record_db(paths.record_db)
+    universe = build_function_universe(record_db)
+    labels = load_labels(paths.labels)
+    from lab.common.assets import build_sample_index
+
+    sample_index = build_sample_index(paths.standardized_dirs)
+    print(
+        f"输入: record_db {len(record_db)} 行 | 标注 {len(labels)} 行 | "
+        f"可评估样本 {len(sample_index)} | 功能全集 {len(universe)}"
+    )
+    print(f"输出: {splits_dir}  (k={args.k})")
+
+    result = generate_doi_blocked_splits(
+        record_db=record_db,
+        labels=labels,
+        sample_index=sample_index,
+        out_dir=splits_dir,
+        k=args.k,
+        function_tag_src=paths.function_tag,
+        function_universe=universe,
+        input_hashes={
+            "record_db.tsv": sha256_of_file(paths.record_db),
+            "function_tag.tsv": sha256_of_file(paths.function_tag),
+            "labels260331.tab": sha256_of_file(paths.labels),
+        },
+    )
+    for line in result.audit:
+        print(f"  {line}")
+    print("切分完成。下一步: venv/bin/python -m lab baselines（Step B2）")
+    return 0
+
+
+def cmd_eval(args: argparse.Namespace) -> int:
+    """Handle ``lab eval``: score tables -> metrics.json."""
+    from lab.common import evaluate
+
+    methods: List[str]
+    if args.method == "all-baselines":
+        found = evaluate.find_method_score_dirs(args.protocol, DATA_LAB_ROOT)
+        if not found:
+            print(
+                f"[FAIL] {DATA_LAB_ROOT / 'scores'} 下没有可评估的方法；先运行 lab baselines",
+                file=sys.stderr,
+            )
+            return 1
+        methods = sorted(found)
+    else:
+        methods = [args.method]
+
+    ctx = evaluate.EvalContext.build(
+        DATA_LAB_ROOT / "splits" / args.protocol, _asset_paths(), REPO_ROOT
+    )
+    failures = 0
+    for method in methods:
+        scores_dir = (
+            evaluate.find_method_score_dirs(args.protocol, DATA_LAB_ROOT).get(method)
+            if args.scores_dir is None
+            else DATA_LAB_ROOT / "scores" / method / args.protocol
+        )
+        if scores_dir is None or not scores_dir.is_dir():
+            print(f"[FAIL] 找不到 {method} 的打分表目录", file=sys.stderr)
+            failures += 1
+            continue
+        out_path = (
+            args.output
+            if args.output
+            else evaluate.default_output_path(method, args.protocol, REPO_ROOT)
+        )
+        payload = evaluate.evaluate_method(
+            method,
+            scores_dir,
+            ctx,
+            out_path,
+            leakage=args.leakage,
+        )
+        row_ap = payload["summary"].get("row_average_precision")
+        sample_auprc = payload["summary"].get("sample_auprc")
+        print(
+            f"  {method}: Row AP {row_ap['mean']:.3f}±{row_ap['std']:.3f} | "
+            f"Sample AUPRC {sample_auprc['mean']:.3f}±{sample_auprc['std']:.3f} "
+            f"| {payload['leakage_status']} -> {out_path}"
+        )
+    return 1 if failures else 0
+
+
+def _asset_paths():
+    from lab.common.assets import default_asset_paths
+
+    return default_asset_paths(REPO_ROOT)
+
+
+def cmd_scoreboard(args: argparse.Namespace) -> int:
+    """Handle ``lab scoreboard``: render lab/results/scoreboard.md."""
+    from lab.common import scoreboard
+
+    out_path = args.output if args.output else RESULTS_DIR / "scoreboard.md"
+    records = scoreboard.collect_metrics(args.protocol, LAB_ROOT)
+    if not records:
+        print(
+            f"[FAIL] {args.protocol} 还没有任何 metrics.json（先运行 lab eval）",
+            file=sys.stderr,
+        )
+        return 1
+    path = scoreboard.write_scoreboard(args.protocol, out_path, LAB_ROOT)
+    print(f"已生成 {path}（{len(records)} 个方法）")
+    return 0
+
+
+def _step_b2_stub(args: argparse.Namespace) -> int:  # noqa: ARG001 (unused args)
+    print(f"[未实现] {STEP_B2_HINT}", file=sys.stderr)
     return 2
 
 
@@ -106,15 +244,30 @@ def build_parser() -> argparse.ArgumentParser:
     p_new.add_argument("--weeks", default="TBD", help="预估工作量（人周），如 '6-10'")
     p_new.set_defaults(func=cmd_new)
 
-    for verb, help_text in (
-        ("splits", "(Step B) 生成评估切分与折清单"),
-        ("baselines", "(Step B) 运行三条固定基线"),
-        ("eval", "(Step B) 打分表 -> metrics.json"),
-        ("scoreboard", "(Step B) 汇总生成 lab/results/scoreboard.md"),
-    ):
-        p = sub.add_parser(verb, help=help_text)
-        p.add_argument("-p", "--protocol", default="doi_blocked_v1", help=argparse.SUPPRESS)
-        p.set_defaults(func=_step_b_stub)
+    p_splits = sub.add_parser("splits", help="生成 DOI-blocked 评估切分（折清单 + 折内过滤数据库）")
+    p_splits.add_argument("-p", "--protocol", default="doi_blocked_v1", help="评估协议")
+    p_splits.add_argument("-k", type=int, default=5, help="折数（默认 5）")
+    p_splits.add_argument("--force", action="store_true", help="覆盖已存在的切分目录")
+    p_splits.set_defaults(func=cmd_splits)
+
+    p_eval = sub.add_parser("eval", help="打分表 -> metrics.json")
+    p_eval.add_argument("-m", "--method", required=True, help="方法名（或 all-baselines）")
+    p_eval.add_argument("-p", "--protocol", default="doi_blocked_v1", help="评估协议")
+    p_eval.add_argument("--leakage", choices=("CLEAN", "LEAKED"), default="CLEAN", help="泄漏状态标注")
+    p_eval.add_argument("-s", "--scores-dir", default=None, help="打分表目录（默认 data/lab/scores/<m>/<p>/）")
+    p_eval.add_argument("-o", "--output", default=None, help="metrics.json 输出路径")
+    p_eval.set_defaults(func=cmd_eval)
+
+    p_board = sub.add_parser("scoreboard", help="汇总生成 lab/results/scoreboard.md")
+    p_board.add_argument("-p", "--protocol", default="doi_blocked_v1", help="评估协议")
+    p_board.add_argument("-o", "--output", default=None, help="输出路径（默认 lab/results/scoreboard.md）")
+    p_board.set_defaults(func=cmd_scoreboard)
+
+    p_base = sub.add_parser("baselines", help="(Step B2) 运行三条固定基线")
+    p_base.add_argument("-p", "--protocol", default="doi_blocked_v1", help=argparse.SUPPRESS)
+    p_base.add_argument("-m", "--methods", default="all", help=argparse.SUPPRESS)
+    p_base.add_argument("-t", "--threads", type=int, default=8, help=argparse.SUPPRESS)
+    p_base.set_defaults(func=_step_b2_stub)
 
     return parser
 
