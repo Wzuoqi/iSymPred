@@ -1,0 +1,23 @@
+Function	Final_Score_Sum	Total_RA_Pct	Mean_Confidence	Mean_Host_Match	Mean_Evidence_Weight	Taxa_Count	Probability	Parent	Parent_Category	Hierarchy_Level	Is_Leaf	Child_Functions	Unique_Contributors	Dominant_Contributor	Contributor_List
+pathogen resistance	252.1	30.117	0.6	0.8	1.0	4	0.447	stress resistance	Defense	3	True	None	3	Caballeronia (sp.) (96.5% contribution)	Caballeronia, Acinetobacter, Methylobacterium
+cellulose hydrolysis	218.1	1.111	0.6	0.82	1.01	4	0.027	plant biomass digestion	Nutrition	3	True	None	3	Acinetobacter (sp.) (31.6% contribution)	Acinetobacter, Methylobacterium, Proteus
+nitrogen fixation	198.6	0.936	0.6	1.03	1.0	3	0.037	nutrient provision	Nutrition	3	True	None	2	Methylobacterium (sp.) (37.5% contribution)	Methylobacterium, Bradyrhizobium
+fertility	144.8	29.415	0.6	0.8	1.0	2	0.432	nan	Physiology	2	True	None	2	Caballeronia (sp.) (98.8% contribution)	Caballeronia, Acinetobacter
+antimicrobial activity	142.0	0.994	0.6	0.99	1.0	2	0.037	stress resistance	Defense	3	True	None	2	Streptococcus (sp.) (64.7% contribution)	Streptococcus, Acinetobacter
+pesticide metabolization	131.5	0.409	0.6	1.19	1.0	2	0.033	detoxification enzymes	Defense	4	True	None	2	Acinetobacter (sp.) (85.7% contribution)	Acinetobacter, Corynebacterium
+plant defense modulation	104.7	0.351	0.6	1.5	1.0	1	0.032	nan	Defense	2	True	None	1	Acinetobacter (sp.) (100.0% contribution)	Acinetobacter
+reproductive manipulation	104.3	0.351	0.6	1.3	1.15	1	0.032	None	Unknown	1	True	None	1	Acinetobacter (sp.) (100.0% contribution)	Acinetobacter
+detoxification enzymes	95.8	0.409	0.6	0.8	1.02	2	0.033	stress resistance	Defense	3	False	pesticide metabolization	0	Acinetobacter (sp.) (85.7% contribution)	Acinetobacter, Corynebacterium
+growth regulation	89.0	29.064	0.6	0.8	1.0	1	0.425	nan	Physiology	2	True	None	1	Caballeronia (sp.) (100.0% contribution)	Caballeronia
+natural enemy resistance	86.9	0.117	0.6	0.8	1.25	2	0.022	stress resistance	Defense	3	True	None	2	Corynebacterium (sp.) (50.0% contribution)	Corynebacterium, Proteus
+digestive enzymes	72.1	0.643	0.6	0.8	1.15	1	0.024	None	Unknown	1	True	None	1	Streptococcus (sp.) (100.0% contribution)	Streptococcus
+semiochemical biosynthesis	64.2	0.351	0.6	0.8	1.15	1	0.023	chemical biosynthesis	Other	2	True	None	1	Acinetobacter (sp.) (100.0% contribution)	Acinetobacter
+plastic degration	55.8	0.351	0.6	0.8	1.0	1	0.023	nan	Other	2	True	None	1	Acinetobacter (sp.) (100.0% contribution)	Acinetobacter
+developmental modulation	55.8	0.351	0.6	0.8	1.0	1	0.023	nan	Physiology	2	True	None	1	Acinetobacter (sp.) (100.0% contribution)	Acinetobacter
+immune priming	55.8	0.351	0.6	0.8	1.0	1	0.023	nan	Other	2	True	None	1	Acinetobacter (sp.) (100.0% contribution)	Acinetobacter
+lipase	54.9	0.058	0.6	1.1	1.15	1	0.03	plant biomass digestion	Nutrition	3	True	None	1	Corynebacterium (sp.) (100.0% contribution)	Corynebacterium
+xylan hydrolysis	54.9	0.058	0.6	1.1	1.15	1	0.03	plant biomass digestion	Nutrition	3	True	None	1	Proteus (sp.) (100.0% contribution)	Proteus
+pectin hydrolysis	54.9	0.058	0.6	1.1	1.15	1	0.03	plant biomass digestion	Nutrition	3	True	None	1	Proteus (sp.) (100.0% contribution)	Proteus
+carbohydrate metabolism	54.9	0.058	0.6	1.1	1.15	1	0.03	nan	Nutrition	2	True	None	1	Proteus (sp.) (100.0% contribution)	Proteus
+toxin production	52.1	0.058	0.6	0.8	1.5	1	0.022	chemical biosynthesis	Other	2	True	None	1	Proteus (sp.) (100.0% contribution)	Proteus
+antiviral activity	34.7	0.058	0.6	0.8	1.0	1	0.022	stress resistance	Defense	3	True	None	1	Proteus (sp.) (100.0% contribution)	Proteus

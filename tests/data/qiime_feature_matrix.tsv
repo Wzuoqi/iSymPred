@@ -1,0 +1,23 @@
+Taxon	Function	CLR_Abundance	Match_Level_Score	Host_Match_Weight_Max	Evidence_Level_Max	Adjusted_Score_Max	DB_Literature_Count	Shannon_Index	Rank_By_Abundance
+Acinetobacter (sp.)	plant defense modulation	0.6578	0.6	1.5	2	157.0	1	1.8648	6
+Acinetobacter (sp.)	reproductive manipulation	0.6578	0.6	1.3	3	145.5	1	1.8648	6
+Acinetobacter (sp.)	pesticide metabolization	0.6578	0.6	1.1	4	125.2	2	1.8648	6
+Acinetobacter (sp.)	plastic degration	0.6578	0.6	1.1	3	104.2	1	1.8648	6
+Streptococcus (sp.)	antimicrobial activity	1.264	0.6	1.1	2	94.9	2	1.8648	4
+Methylobacterium (sp.)	nitrogen fixation	0.4755	0.6	1.1	2	81.2	1	1.8648	10
+Caballeronia (sp.)	pathogen resistance	5.0746	0.6	0.8	2	71.2	1	1.8648	1
+Caballeronia (sp.)	fertility	5.0746	0.6	0.8	2	71.2	1	1.8648	1
+Caballeronia (sp.)	growth regulation	5.0746	0.6	0.8	2	71.2	2	1.8648	1
+Proteus (sp.)	xylan hydrolysis	-1.1339	0.6	1.1	3	64.8	1	1.8648	14
+Proteus (sp.)	cellulose hydrolysis	-1.1339	0.6	1.1	3	64.8	1	1.8648	14
+Proteus (sp.)	pectin hydrolysis	-1.1339	0.6	1.1	3	64.8	1	1.8648	14
+Proteus (sp.)	carbohydrate metabolism	-1.1339	0.6	1.1	3	64.8	1	1.8648	14
+Corynebacterium (sp.)	lipase	-1.1339	0.6	1.1	3	64.8	1	1.8648	14
+Streptococcus (sp.)	digestive enzymes	1.264	0.6	0.8	3	61.9	1	1.8648	4
+Corynebacterium (sp.)	pesticide metabolization	-1.1339	0.6	1.1	2	52.5	1	1.8648	14
+Corynebacterium (sp.)	detoxification enzymes	-1.1339	0.6	1.1	3	52.5	2	1.8648	14
+Proteus (sp.)	toxin production	-1.1339	0.6	0.8	5	51.0	1	1.8648	14
+Methylobacterium (sp.)	pathogen resistance	0.4755	0.6	0.8	2	42.9	1	1.8648	10
+Methylobacterium (sp.)	cellulose hydrolysis	0.4755	0.6	0.8	2	42.9	1	1.8648	10
+Bradyrhizobium (sp.)	nitrogen fixation	0.2524	0.6	0.8	2	40.8	1	1.8648	13
+Corynebacterium (sp.)	natural enemy resistance	-1.1339	0.6	0.8	2	27.8	1	1.8648	14
