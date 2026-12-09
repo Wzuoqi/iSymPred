@@ -1,0 +1,15 @@
+{
+  "id": "d02_bayes",
+  "number": 2,
+  "title": "贝叶斯分层谱系模型",
+  "status": "proposed",
+  "proposal": "logs/08_algorithm_proposals/02_bayesian_phylogenetic_hierarchical_model.md",
+  "granularity": "taxon_function",
+  "deps": ["numpyro 或 pymc"],
+  "deps_note": "纯 CPU 可跑；复用现有 ete3",
+  "needs_gpu": false,
+  "weeks": "6-10",
+  "protocols": ["doi_blocked_v1"],
+  "kill_trigger": "两周内 R̂ ≥ 1.05 → 降级谱系 GLMM；null 置换下保守性不塌缩 → 撤保守性结论",
+  "entrypoint": null
+}

@@ -51,6 +51,14 @@
 
 ---
 
+## Lab Framework Versions
+
+| Version | Date | Major Updates |
+|---------|------|---------------|
+| v0.1 | 2026-12-09 | Top-level `lab/` created: candidate-algorithm laboratory (directory scaffold, direction registry, 7 status cards with pre-registered success/kill criteria; shared evaluation harness in progress) |
+
+---
+
 ## Quick Reference
 
 ### Current Stable Versions
@@ -59,6 +67,7 @@
 - **Feature Matrix**: v4.6
 - **Host Taxonomy**: v2.2
 - **ML Training**: v2.0 (PU Learning)
+- **Lab Framework**: v0.1
 
 ---
 
@@ -79,6 +88,9 @@
 ### ML Training
 - [ML_Training_Logs.md](ML_Training_Logs.md) - Development logs
 
+### Lab Framework
+- [../lab/README.md](../lab/README.md) - Candidate-algorithm laboratory (direction registry & scoreboard)
+
 ---
 
-**Last Updated**: 2025-01-15
+**Last Updated**: 2026-12-09

@@ -1,0 +1,15 @@
+{
+  "id": "d05_nnpu",
+  "number": 5,
+  "title": "nnPU 多标签升级 + 社区基准",
+  "status": "proposed",
+  "proposal": "logs/08_algorithm_proposals/05_nnpu_multilabel_benchmark.md",
+  "granularity": "taxon_function",
+  "deps": [],
+  "deps_note": "无新依赖（sklearn）；可选 LightGBM",
+  "needs_gpu": false,
+  "weeks": "5-8",
+  "protocols": ["doi_blocked_v1"],
+  "kill_trigger": "nnPU 风险曲线不单调，或全面不敌 pu_retrained 基线 → 只保留基准数据集贡献",
+  "entrypoint": null
+}

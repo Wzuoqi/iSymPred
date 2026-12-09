@@ -1,0 +1,15 @@
+{
+  "id": "__ID__",
+  "number": __NUMBER__,
+  "title": "__TITLE__",
+  "status": "proposed",
+  "proposal": "__PROPOSAL__",
+  "granularity": "__GRANULARITY__",
+  "deps": __DEPS_JSON__,
+  "deps_note": "",
+  "needs_gpu": __GPU__,
+  "weeks": "__WEEKS__",
+  "protocols": __PROTOCOLS_JSON__,
+  "kill_trigger": "（一句话止损判据，启动前必填）",
+  "entrypoint": null
+}

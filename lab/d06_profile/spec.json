@@ -1,0 +1,15 @@
+{
+  "id": "d06_profile",
+  "number": 6,
+  "title": "样本级功能谱预测",
+  "status": "proposed",
+  "proposal": "logs/08_algorithm_proposals/06_sample_level_functional_profile.md",
+  "granularity": "sample_function",
+  "deps": [],
+  "deps_note": "无新依赖（numpy/pandas/sklearn；CLR 已在现管线）",
+  "needs_gpu": false,
+  "weeks": "8-12",
+  "protocols": ["doi_blocked_v1"],
+  "kill_trigger": "大类层面样本级 AUROC < 0.65 → 降级为聚合视图工具特性，不独立成文",
+  "entrypoint": null
+}

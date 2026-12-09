@@ -39,6 +39,7 @@ logs/
 | [ML_Training_Logs.md](ML_Training_Logs.md) | PU Learning 训练方案 |
 | [Version_History.md](Version_History.md) | 完整版本历史 |
 | [08_algorithm_proposals/README.md](08_algorithm_proposals/README.md) | 备选算法方向提案总览 (7 个方向 + 统一评估协议) |
+| [../lab/README.md](../lab/README.md) | 候选算法实验室 (lab/)：7 个方向登记表、状态卡与记分板 |
 
 ---
 

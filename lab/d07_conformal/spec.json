@@ -1,0 +1,15 @@
+{
+  "id": "d07_conformal",
+  "number": 7,
+  "title": "共形预测不确定性层",
+  "status": "proposed",
+  "proposal": "logs/08_algorithm_proposals/07_conformal_prediction_layer.md",
+  "granularity": "sample_function",
+  "deps": [],
+  "deps_note": "无新依赖（numpy）；可选 mapie",
+  "needs_gpu": false,
+  "weeks": "2-4",
+  "protocols": ["doi_blocked_v1"],
+  "kill_trigger": "块切分下覆盖率远低于名义且加权无效 → 并入其他方向不确定性章节",
+  "entrypoint": null
+}

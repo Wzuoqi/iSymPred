@@ -1,0 +1,15 @@
+{
+  "id": "d01_graph",
+  "number": 1,
+  "title": "异构三分图链接预测",
+  "status": "proposed",
+  "proposal": "logs/08_algorithm_proposals/01_heterogeneous_graph_link_prediction.md",
+  "granularity": "taxon_function",
+  "deps": [],
+  "deps_note": "A 档（元路径）纯 pandas/scipy；B 档（RGCN）需 torch + torch-geometric",
+  "needs_gpu": false,
+  "weeks": "8-12",
+  "protocols": ["doi_blocked_v1", "taxon_coldstart_v1"],
+  "kill_trigger": "B 档增益 < A 档 + 2 mAP → 降级为元路径特征；A 档冷启动增益 < 0.05 mAP → 关线",
+  "entrypoint": null
+}

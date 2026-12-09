@@ -126,3 +126,13 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Lab framework (heavy artefacts belong under data/lab/, which is already ignored;
+# keep lab/ itself to code + small tracked evidence only)
+lab/**/__pycache__/
+lab/**/.pytest_cache/
+lab/**/*.tsv.gz
+lab/**/*.pkl
+lab/**/*.joblib
+lab/**/*.pt
+lab/**/*.npz

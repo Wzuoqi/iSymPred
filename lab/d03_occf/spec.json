@@ -1,0 +1,15 @@
+{
+  "id": "d03_occf",
+  "number": 3,
+  "title": "单类协同过滤/归纳式矩阵补全",
+  "status": "proposed",
+  "proposal": "logs/08_algorithm_proposals/03_one_class_collaborative_filtering.md",
+  "granularity": "taxon_function",
+  "deps": [],
+  "deps_note": "无新依赖（numpy/scipy/sklearn 自实现 ~150 行 ALS）；可选 implicit/tensorly",
+  "needs_gpu": false,
+  "weeks": "4-6",
+  "protocols": ["doi_blocked_v1", "taxon_coldstart_v1"],
+  "kill_trigger": "DOI-blocked 不敌查表基线，或冷启动无实质恢复 → 仅留作其他方向的对照基线",
+  "entrypoint": null
+}

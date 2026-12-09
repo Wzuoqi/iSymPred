@@ -1,0 +1,15 @@
+{
+  "id": "d04_semantic",
+  "number": 4,
+  "title": "证据文本对比语义模型",
+  "status": "proposed",
+  "proposal": "logs/08_algorithm_proposals/04_contrastive_semantic_annotation.md",
+  "granularity": "taxon_function",
+  "deps": ["sentence-transformers", "小型 PLM (<500MB)"],
+  "deps_note": "训练期需 1 块消费级 GPU；推理可 CPU",
+  "needs_gpu": true,
+  "weeks": "8-12",
+  "protocols": ["doi_blocked_v1"],
+  "kill_trigger": "mAP 不敌 d03 的 wMF → 降级为 d01 特征工程，不单独成文",
+  "entrypoint": null
+}
