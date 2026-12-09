@@ -1,0 +1,593 @@
+{
+  "schema_version": "1.0",
+  "method": "pu_pretrained",
+  "method_version": "",
+  "protocol": "doi_blocked_v1",
+  "split_hash": "sha256:ca8182f7985c29f9a81a57ad357dea4e02b8ba9d3e49de6aeefe5569031e0638",
+  "leakage_status": "LEAKED",
+  "leakage_notes": "",
+  "evaluated_utc": "2026-12-09T06:48:36Z",
+  "min_abundance": 0,
+  "universe_stats": [
+    {
+      "fold": 0,
+      "n_test_samples": 704,
+      "n_row_universe_cells": 15441568,
+      "n_row_positives": 778,
+      "n_sample_positives": 943
+    },
+    {
+      "fold": 1,
+      "n_test_samples": 704,
+      "n_row_universe_cells": 39924761,
+      "n_row_positives": 1225,
+      "n_sample_positives": 1526
+    },
+    {
+      "fold": 2,
+      "n_test_samples": 703,
+      "n_row_universe_cells": 33262605,
+      "n_row_positives": 638,
+      "n_sample_positives": 954
+    },
+    {
+      "fold": 3,
+      "n_test_samples": 703,
+      "n_row_universe_cells": 51215054,
+      "n_row_positives": 1180,
+      "n_sample_positives": 809
+    },
+    {
+      "fold": 4,
+      "n_test_samples": 703,
+      "n_row_universe_cells": 11231120,
+      "n_row_positives": 856,
+      "n_sample_positives": 809
+    }
+  ],
+  "summary": {
+    "row_auroc": {
+      "mean": 0.666041704246494,
+      "std": 0.04023423919570626
+    },
+    "row_average_precision": {
+      "mean": 0.046158661674612876,
+      "std": 0.02812100299518045
+    },
+    "row_positive_scored_rate": {
+      "mean": 0.33347176249336663,
+      "std": 0.0805664545926137
+    },
+    "sample_auroc": {
+      "mean": 0.679733321057175,
+      "std": 0.05462130371905609
+    },
+    "sample_auprc": {
+      "mean": 0.12110908922487065,
+      "std": 0.03868905673885899
+    },
+    "sample_recall_at_5": {
+      "mean": 0.32009440062071637,
+      "std": 0.13423829397040613
+    },
+    "sensitivity_no_top5_mega.row_auroc": {
+      "mean": 0.6314108068551807,
+      "std": 0.0433686024719457
+    },
+    "sensitivity_no_top5_mega.row_average_precision": {
+      "mean": 0.05474267508897186,
+      "std": 0.049780091967729506
+    },
+    "sensitivity_no_top5_mega.sample_auroc": {
+      "mean": 0.6580147931617647,
+      "std": 0.06439148933664982
+    },
+    "sensitivity_no_top5_mega.sample_auprc": {
+      "mean": 0.11247357643585394,
+      "std": 0.04257711253552813
+    },
+    "n_test_samples": {
+      "mean": 703.4,
+      "std": 0.5477225575051662
+    },
+    "n_scored_rows": {
+      "mean": 43353.6,
+      "std": 9527.799236969679
+    },
+    "n_row_universe_cells": {
+      "mean": 30215021.6,
+      "std": 16757174.700906126
+    },
+    "n_row_positives": {
+      "mean": 935.4,
+      "std": 256.5264118955395
+    },
+    "fold": {
+      "mean": 2.0,
+      "std": 1.5811388300841898
+    },
+    "by_category.Defense.sample_auroc": {
+      "mean": 0.654115784963707,
+      "std": 0.058457747058674146
+    },
+    "by_category.Defense.sample_auprc": {
+      "mean": 0.2057916775546777,
+      "std": 0.10703132895687666
+    },
+    "by_category.Defense.n_pos_mean": {
+      "mean": 0.5275794484676064,
+      "std": 0.23660488576530367
+    },
+    "by_category.Nutrition.sample_auroc": {
+      "mean": 0.6336504941337919,
+      "std": 0.1246811387171861
+    },
+    "by_category.Nutrition.sample_auprc": {
+      "mean": 0.08731260021126845,
+      "std": 0.08778450331810606
+    },
+    "by_category.Nutrition.n_pos_mean": {
+      "mean": 0.30287485451959134,
+      "std": 0.1669556881497131
+    },
+    "by_category.Other.sample_auroc": {
+      "mean": 0.5800250075179529,
+      "std": 0.08114658589410939
+    },
+    "by_category.Other.sample_auprc": {
+      "mean": 0.023364615818671396,
+      "std": 0.01940992877035792
+    },
+    "by_category.Other.n_pos_mean": {
+      "mean": 0.14237601836286048,
+      "std": 0.14222137991905165
+    },
+    "by_category.Physiology.sample_auroc": {
+      "mean": 0.6966195851030544,
+      "std": 0.115626532855858
+    },
+    "by_category.Physiology.sample_auprc": {
+      "mean": 0.2221739006401034,
+      "std": 0.22756481667560918
+    },
+    "by_category.Physiology.n_pos_mean": {
+      "mean": 0.42361753200568997,
+      "std": 0.20004774329490452
+    },
+    "by_category.Unmapped.sample_auroc": {
+      "mean": 0.5974826258212951,
+      "std": 0.22632605134881406
+    },
+    "by_category.Unmapped.sample_auprc": {
+      "mean": 0.0925469198325813,
+      "std": 0.14612858287032882
+    },
+    "by_category.Unmapped.n_pos_mean": {
+      "mean": 0.03669379606879607,
+      "std": 0.04017869380141095
+    },
+    "by_modality.Amplicon.sample_auroc": {
+      "mean": 0.6857660255540677,
+      "std": 0.07968578389296703
+    },
+    "by_modality.Amplicon.sample_auprc": {
+      "mean": 0.11322451154156976,
+      "std": 0.07197030326460217
+    },
+    "by_modality.Metagenome.sample_auroc": {
+      "mean": 0.6692132167748868,
+      "std": 0.14741888126685984
+    },
+    "by_modality.Metagenome.sample_auprc": {
+      "mean": 0.1830346345361374,
+      "std": 0.13907381282018016
+    }
+  },
+  "folds": [
+    {
+      "row_auroc": 0.7317412848368603,
+      "row_average_precision": 0.07159385950716216,
+      "row_positive_scored_rate": 0.4652956298200514,
+      "sample_auroc": 0.6910454632351717,
+      "sample_auprc": 0.12195711055118073,
+      "sample_recall_at_5": 0.4147727272727273,
+      "by_category": {
+        "Defense": {
+          "sample_auroc": 0.728125293956664,
+          "sample_auprc": 0.28068893932754224,
+          "n_pos_mean": 0.8252840909090909
+        },
+        "Nutrition": {
+          "sample_auroc": 0.6132472566793893,
+          "sample_auprc": 0.08836094063701508,
+          "n_pos_mean": 0.11363636363636363
+        },
+        "Other": {
+          "sample_auroc": 0.5311247463029918,
+          "sample_auprc": 0.021051881936570604,
+          "n_pos_mean": 0.1747159090909091
+        },
+        "Physiology": {
+          "sample_auroc": 0.6015863721545462,
+          "sample_auprc": 0.041809529265137896,
+          "n_pos_mean": 0.22585227272727273
+        },
+        "Unmapped": {
+          "sample_auroc": NaN,
+          "sample_auprc": NaN,
+          "n_pos_mean": 0.0
+        }
+      },
+      "by_modality": {
+        "Amplicon": {
+          "sample_auroc": 0.6879906154594331,
+          "sample_auprc": 0.12726283889980497
+        },
+        "Metagenome": {
+          "sample_auroc": 0.8514309764309763,
+          "sample_auprc": 0.1274227217937912
+        }
+      },
+      "sensitivity_no_top5_mega": {
+        "row_auroc": 0.5737710503445727,
+        "row_average_precision": 0.004889993012782458,
+        "sample_auroc": 0.61307591303895,
+        "sample_auprc": 0.05017381860390865
+      },
+      "n_test_samples": 704,
+      "n_scored_rows": 41620,
+      "n_row_universe_cells": 15441568,
+      "n_row_positives": 778,
+      "fold": 0,
+      "score_table_report": {
+        "n_rows": 41620,
+        "n_rows_dropped_unknown_genus": 0,
+        "n_rows_sample_level": 0
+      },
+      "label_accounting": {
+        "n_label_rows": 976,
+        "n_tuples_total": 1087,
+        "n_tuples_matched_in_universe": 778,
+        "n_tuples_unmatched_taxon": 309,
+        "n_unknown_functions_skipped": 0,
+        "label_universe_coverage": 0.7157313707451702,
+        "top_unmatched_genera": {
+          "acremonium": 76,
+          "golubevia": 76,
+          "klebsiella": 35,
+          "burkholderia": 35,
+          "spiroplasma": 34,
+          "bombella": 15,
+          "lactococcus": 12,
+          "enterococcus": 10,
+          "buchnera": 4,
+          "coriobacterium": 4
+        }
+      }
+    },
+    {
+      "row_auroc": 0.6547120820343842,
+      "row_average_precision": 0.00659031343484911,
+      "row_positive_scored_rate": 0.31020408163265306,
+      "sample_auroc": 0.6261493220234395,
+      "sample_auprc": 0.08068012717785215,
+      "sample_recall_at_5": 0.13674242424242425,
+      "by_category": {
+        "Defense": {
+          "sample_auroc": 0.7043750802047539,
+          "sample_auprc": 0.17552074661545652,
+          "n_pos_mean": 0.7329545454545454
+        },
+        "Nutrition": {
+          "sample_auroc": 0.5214595286975138,
+          "sample_auprc": 0.01975681635827488,
+          "n_pos_mean": 0.28125
+        },
+        "Other": {
+          "sample_auroc": 0.560127761161884,
+          "sample_auprc": 0.05640878224851882,
+          "n_pos_mean": 0.37357954545454547
+        },
+        "Physiology": {
+          "sample_auroc": 0.6126257034192012,
+          "sample_auprc": 0.20939676454286335,
+          "n_pos_mean": 0.7585227272727273
+        },
+        "Unmapped": {
+          "sample_auroc": 0.5995169082125603,
+          "sample_auprc": 0.3107787279760627,
+          "n_pos_mean": 0.02130681818181818
+        }
+      },
+      "by_modality": {
+        "Amplicon": {
+          "sample_auroc": 0.6041485681327058,
+          "sample_auprc": 0.0639102068943201
+        },
+        "Metagenome": {
+          "sample_auroc": 0.6052043082967188,
+          "sample_auprc": 0.16790062624418464
+        }
+      },
+      "sensitivity_no_top5_mega": {
+        "row_auroc": 0.5957219669979573,
+        "row_average_precision": 0.006853578038104625,
+        "sample_auroc": 0.5972920441314906,
+        "sample_auprc": 0.08678802398568741
+      },
+      "n_test_samples": 704,
+      "n_scored_rows": 33713,
+      "n_row_universe_cells": 39924761,
+      "n_row_positives": 1225,
+      "fold": 1,
+      "score_table_report": {
+        "n_rows": 33713,
+        "n_rows_dropped_unknown_genus": 0,
+        "n_rows_sample_level": 0
+      },
+      "label_accounting": {
+        "n_label_rows": 1107,
+        "n_tuples_total": 2040,
+        "n_tuples_matched_in_universe": 1563,
+        "n_tuples_unmatched_taxon": 477,
+        "n_unknown_functions_skipped": 0,
+        "label_universe_coverage": 0.7661764705882353,
+        "top_unmatched_genera": {
+          "ophiocordyceps": 172,
+          "serratia": 54,
+          "enterobacter": 49,
+          "mammaliicoccus": 48,
+          "pseudomonas": 39,
+          "acinetobacter": 32,
+          "pseudonocardia": 24,
+          "carnobacterium": 22,
+          "wolbachia": 11,
+          "asaia": 6
+        }
+      }
+    },
+    {
+      "row_auroc": 0.6742704234910434,
+      "row_average_precision": 0.03870046291500822,
+      "row_positive_scored_rate": 0.3495297805642633,
+      "sample_auroc": 0.7426940474139392,
+      "sample_auprc": 0.18409743341891605,
+      "sample_recall_at_5": 0.467520151730678,
+      "by_category": {
+        "Defense": {
+          "sample_auroc": 0.6263008873056201,
+          "sample_auprc": 0.1786997988978345,
+          "n_pos_mean": 0.2887624466571835
+        },
+        "Nutrition": {
+          "sample_auroc": 0.6646211185419837,
+          "sample_auprc": 0.05753796846391759,
+          "n_pos_mean": 0.5519203413940256
+        },
+        "Other": {
+          "sample_auroc": 0.7215355953702235,
+          "sample_auprc": 0.018354447252642347,
+          "n_pos_mean": 0.02844950213371266
+        },
+        "Physiology": {
+          "sample_auroc": 0.8875873982680437,
+          "sample_auprc": 0.6145715860093485,
+          "n_pos_mean": 0.41251778093883357
+        },
+        "Unmapped": {
+          "sample_auroc": 0.7856327436635032,
+          "sample_auprc": 0.029712525409952967,
+          "n_pos_mean": 0.07539118065433854
+        }
+      },
+      "by_modality": {
+        "Amplicon": {
+          "sample_auroc": 0.8075651463707305,
+          "sample_auprc": 0.22858610548526956
+        },
+        "Metagenome": {
+          "sample_auroc": 0.503270102470119,
+          "sample_auprc": 0.04149327026617764
+        }
+      },
+      "sensitivity_no_top5_mega": {
+        "row_auroc": 0.6659681445469228,
+        "row_average_precision": 0.11837885213757407,
+        "sample_auroc": 0.7087350848223939,
+        "sample_auprc": 0.1392436888623643
+      },
+      "n_test_samples": 703,
+      "n_scored_rows": 46158,
+      "n_row_universe_cells": 33262605,
+      "n_row_positives": 638,
+      "fold": 2,
+      "score_table_report": {
+        "n_rows": 46158,
+        "n_rows_dropped_unknown_genus": 0,
+        "n_rows_sample_level": 0
+      },
+      "label_accounting": {
+        "n_label_rows": 1093,
+        "n_tuples_total": 1347,
+        "n_tuples_matched_in_universe": 638,
+        "n_tuples_unmatched_taxon": 709,
+        "n_unknown_functions_skipped": 0,
+        "label_universe_coverage": 0.473645137342242,
+        "top_unmatched_genera": {
+          "pantoea": 123,
+          "dasytiphilus": 113,
+          "serratia": 78,
+          "burkholderia": 70,
+          "amylostereum": 48,
+          "citrobacter": 41,
+          "candida": 41,
+          "beauveria": 32,
+          "bacillus": 24,
+          "nitrosospira": 23
+        }
+      }
+    },
+    {
+      "row_auroc": 0.6334439539166506,
+      "row_average_precision": 0.03876310405049817,
+      "row_positive_scored_rate": 0.2677966101694915,
+      "sample_auroc": 0.7181570626247714,
+      "sample_auprc": 0.10196671959629652,
+      "sample_recall_at_5": 0.3456614509246088,
+      "by_category": {
+        "Defense": {
+          "sample_auroc": 0.5949233857981139,
+          "sample_auprc": 0.058443799793013534,
+          "n_pos_mean": 0.3712660028449502
+        },
+        "Nutrition": {
+          "sample_auroc": 0.8311858076563958,
+          "sample_auprc": 0.23728179069827346,
+          "n_pos_mean": 0.3627311522048364
+        },
+        "Other": {
+          "sample_auroc": 0.5646815008726004,
+          "sample_auprc": 0.005316394457017461,
+          "n_pos_mean": 0.034139402560455195
+        },
+        "Physiology": {
+          "sample_auroc": 0.7112853668625434,
+          "sample_auprc": 0.14016633648330346,
+          "n_pos_mean": 0.37980085348506404
+        },
+        "Unmapped": {
+          "sample_auroc": 0.2785815939278937,
+          "sample_auprc": 0.000474158368895211,
+          "n_pos_mean": 0.002844950213371266
+        }
+      },
+      "by_modality": {
+        "Amplicon": {
+          "sample_auroc": 0.7032847756090257,
+          "sample_auprc": 0.045121298945713637
+        },
+        "Metagenome": {
+          "sample_auroc": 0.7954337967265848,
+          "sample_auprc": 0.4146324023759215
+        }
+      },
+      "sensitivity_no_top5_mega": {
+        "row_auroc": 0.6625382583705577,
+        "row_average_precision": 0.05594593949778858,
+        "sample_auroc": 0.7437798747217956,
+        "sample_auprc": 0.15082538201393855
+      },
+      "n_test_samples": 703,
+      "n_scored_rows": 58188,
+      "n_row_universe_cells": 51215054,
+      "n_row_positives": 1180,
+      "fold": 3,
+      "score_table_report": {
+        "n_rows": 58188,
+        "n_rows_dropped_unknown_genus": 0,
+        "n_rows_sample_level": 0
+      },
+      "label_accounting": {
+        "n_label_rows": 1580,
+        "n_tuples_total": 1668,
+        "n_tuples_matched_in_universe": 1190,
+        "n_tuples_unmatched_taxon": 478,
+        "n_unknown_functions_skipped": 0,
+        "label_universe_coverage": 0.7134292565947242,
+        "top_unmatched_genera": {
+          "enterobacter": 164,
+          "citrobacter": 70,
+          "klebsiella": 58,
+          "providencia": 40,
+          "erwinia": 24,
+          "pantoea": 18,
+          "pseudomonas": 18,
+          "raoultella": 18,
+          "bostrichicola": 14,
+          "lactococcus": 12
+        }
+      }
+    },
+    {
+      "row_auroc": 0.6360407769535312,
+      "row_average_precision": 0.07514556846554671,
+      "row_positive_scored_rate": 0.27453271028037385,
+      "sample_auroc": 0.6206207099885533,
+      "sample_auprc": 0.1168440553801078,
+      "sample_recall_at_5": 0.23577524893314367,
+      "by_category": {
+        "Defense": {
+          "sample_auroc": 0.616854277553383,
+          "sample_auprc": 0.3356051031395418,
+          "n_pos_mean": 0.41963015647226176
+        },
+        "Nutrition": {
+          "sample_auroc": 0.537738759093677,
+          "sample_auprc": 0.03362548489886132,
+          "n_pos_mean": 0.20483641536273114
+        },
+        "Other": {
+          "sample_auroc": 0.5226554338820647,
+          "sample_auprc": 0.01569157319860776,
+          "n_pos_mean": 0.10099573257467995
+        },
+        "Physiology": {
+          "sample_auroc": 0.6700130848109379,
+          "sample_auprc": 0.10492528689986391,
+          "n_pos_mean": 0.3413940256045519
+        },
+        "Unmapped": {
+          "sample_auroc": 0.7261992574812233,
+          "sample_auprc": 0.029222267575414365,
+          "n_pos_mean": 0.08392603129445235
+        }
+      },
+      "by_modality": {
+        "Amplicon": {
+          "sample_auroc": 0.6258410221984434,
+          "sample_auprc": 0.10124210748274048
+        },
+        "Metagenome": {
+          "sample_auroc": 0.5907268999500352,
+          "sample_auprc": 0.16372415200061208
+        }
+      },
+      "sensitivity_no_top5_mega": {
+        "row_auroc": 0.6590546140158932,
+        "row_average_precision": 0.08764501275860957,
+        "sample_auroc": 0.6271910490941933,
+        "sample_auprc": 0.13533696871337073
+      },
+      "n_test_samples": 703,
+      "n_scored_rows": 37089,
+      "n_row_universe_cells": 11231120,
+      "n_row_positives": 856,
+      "fold": 4,
+      "score_table_report": {
+        "n_rows": 37089,
+        "n_rows_dropped_unknown_genus": 0,
+        "n_rows_sample_level": 0
+      },
+      "label_accounting": {
+        "n_label_rows": 1274,
+        "n_tuples_total": 1380,
+        "n_tuples_matched_in_universe": 857,
+        "n_tuples_unmatched_taxon": 523,
+        "n_unknown_functions_skipped": 0,
+        "label_universe_coverage": 0.6210144927536232,
+        "top_unmatched_genera": {
+          "coprococcus": 109,
+          "bacillus": 74,
+          "blautia": 66,
+          "candida": 63,
+          "bacteroides": 47,
+          "actinomyces": 43,
+          "wolbachia": 33,
+          "enterococcus": 31,
+          "providencia": 16,
+          "rickettsia": 12
+        }
+      }
+    }
+  ]
+}

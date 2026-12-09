@@ -28,6 +28,7 @@ from lab.common.universe import (
     build_fold_ground_truth,
     load_or_build_sample_genera,
 )
+from lab.common.baselines import taxon_to_canonical_genus
 
 logger = logging.getLogger(__name__)
 
@@ -137,9 +138,15 @@ def validate_score_table(
         taxa = ctx.sample_genera.get(sample_id, [])
         if taxon in taxa:
             keep_mask.append(True)
-        else:
-            keep_mask.append(False)
-            n_dropped_genus += 1
+            continue
+        # One recovery attempt: a raw lineage string normalised to a genus
+        # that IS detected counts (defensive; adapters should emit genera).
+        recovered = taxon_to_canonical_genus(taxon)
+        if recovered and recovered in taxa:
+            keep_mask.append(True)
+            continue
+        keep_mask.append(False)
+        n_dropped_genus += 1
     report = {
         "n_rows": len(score_df),
         "n_rows_dropped_unknown_genus": n_dropped_genus,
@@ -182,6 +189,16 @@ def evaluate_method(
 
     fold_records: List[Dict] = []
     universe_stats: List[Dict] = []
+    # Stale-output guard: score tables written under an older split must
+    # never be silently mixed into a new evaluation.
+    marker = scores_dir / "SPLIT_HASH"
+    if marker.exists():
+        recorded = marker.read_text(encoding="utf-8").strip()
+        if recorded != ctx.split_hash:
+            raise RuntimeError(
+                f"{scores_dir}: score tables were produced under a different split "
+                f"({recorded[:12]}... != {ctx.split_hash[:12]}...); re-run lab baselines"
+            )
     for f in range(ctx.k_folds):
         fold = load_fold(ctx.splits_dir, f)
         table_path = scores_dir / f"fold_{f}.tsv.gz"

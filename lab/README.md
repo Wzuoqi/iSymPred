@@ -32,11 +32,12 @@ $PY -m lab status --write     # 按目录现状重新生成登记表
 $PY -m lab new d08_example --title "示例方向" --proposal logs/08_algorithm_proposals/01_....md
 $PY -m lab status --write     # 让新方向出现在登记表
 
-# Step B（评估基建）之后可用：
-$PY -m lab splits             # 生成评估切分（折清单 + 折内过滤数据库）
-$PY -m lab baselines          # 跑三条固定基线
-$PY -m lab eval               # 打分表 → metrics.json
-$PY -m lab scoreboard         # 生成 lab/results/scoreboard.md
+# 评估流水线（约 1 小时；特征缓存可断点续跑）
+$PY -m lab splits                    # 生成评估切分（折清单 + 折内过滤数据库）
+$PY -m lab baselines -m all -t 8     # 四条固定基线（record/prob/pu-quick/pu-retrain）
+$PY -m lab baselines -m record -t 8 --limit 60   # 计时探针：不写打分表
+$PY -m lab eval -m all-baselines     # 打分表 → metrics.json（pu_pretrained 自动标 LEAKED）
+$PY -m lab scoreboard                # 生成 lab/results/scoreboard.md
 ```
 
 ## 生命周期与如何砍掉一个方向

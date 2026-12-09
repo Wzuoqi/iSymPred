@@ -8,7 +8,7 @@ Verbs:
     status      Show / check / rewrite the direction registry in lab/README.md
     new         Scaffold a new candidate direction from lab/_template/
     splits      Build DOI-blocked folds + fold-filtered record_db (Step B1)
-    baselines   (Step B2) run the three fixed baselines -- not implemented yet
+    baselines   Run the four fixed baseline score tables (Step B2)
     eval        Score tables -> metrics.json (Step B1)
     scoreboard  Render lab/results/scoreboard.md (Step B1)
 
@@ -20,12 +20,11 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from typing import List, Optional
 
 from lab import DATA_LAB_ROOT, LAB_ROOT, REPO_ROOT, RESULTS_DIR
 from lab.common import registry, scaffold
-
-STEP_B2_HINT = "该命令属于 Step B2（基线适配器），尚未实现。进度与计划见 lab/README.md。"
 
 
 def cmd_status(args: argparse.Namespace) -> int:
@@ -145,6 +144,7 @@ def cmd_splits(args: argparse.Namespace) -> int:
 def cmd_eval(args: argparse.Namespace) -> int:
     """Handle ``lab eval``: score tables -> metrics.json."""
     from lab.common import evaluate
+    from lab.common.baselines import LEAKAGE_BY_METHOD
 
     methods: List[str]
     if args.method == "all-baselines":
@@ -173,6 +173,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
             print(f"[FAIL] 找不到 {method} 的打分表目录", file=sys.stderr)
             failures += 1
             continue
+        leakage = args.leakage or LEAKAGE_BY_METHOD.get(method, "CLEAN")
         out_path = (
             args.output
             if args.output
@@ -183,7 +184,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
             scores_dir,
             ctx,
             out_path,
-            leakage=args.leakage,
+            leakage=leakage,
         )
         row_ap = payload["summary"].get("row_average_precision")
         sample_auprc = payload["summary"].get("sample_auprc")
@@ -218,9 +219,49 @@ def cmd_scoreboard(args: argparse.Namespace) -> int:
     return 0
 
 
-def _step_b2_stub(args: argparse.Namespace) -> int:  # noqa: ARG001 (unused args)
-    print(f"[未实现] {STEP_B2_HINT}", file=sys.stderr)
-    return 2
+def cmd_baselines(args: argparse.Namespace) -> int:
+    """Handle ``lab baselines``: produce the fixed baseline score tables."""
+    from lab.common.assets import default_asset_paths
+    from lab.common.baselines import ALL_METHODS, BaselineRunner, LEAKAGE_BY_METHOD
+    from lab.common.splits import PROTOCOL_DCI
+
+    if args.protocol != PROTOCOL_DCI:
+        print(f"[FAIL] 协议 {args.protocol!r} 尚未实现；当前仅有 {PROTOCOL_DCI}", file=sys.stderr)
+        return 1
+    splits_dir = DATA_LAB_ROOT / "splits" / args.protocol
+    if not splits_dir.is_dir():
+        print(f"[FAIL] 切分不存在: {splits_dir}（先运行 lab splits）", file=sys.stderr)
+        return 1
+
+    selection = {
+        "all": list(ALL_METHODS),
+        "record": ["record_predictor"],
+        "prob": ["record_probabilistic"],
+        "pu-quick": ["pu_pretrained"],
+        "pu-retrain": ["pu_retrained"],
+    }.get(args.methods)
+    if selection is None:
+        print(f"[FAIL] -m/--methods 取值: all | record | prob | pu-quick | pu-retrain", file=sys.stderr)
+        return 1
+
+    runner = BaselineRunner(
+        paths=default_asset_paths(REPO_ROOT),
+        splits_dir=splits_dir,
+        protocol=args.protocol,
+        threads=args.threads,
+        limit=args.limit,
+    )
+    started = time.time()
+    for method in selection:
+        print(f"=== {method} ({LEAKAGE_BY_METHOD.get(method, 'CLEAN')}) ===", flush=True)
+        runner.run(method)
+    if args.limit:
+        print(
+            f"\n计时探针模式（--limit {args.limit}）：打分表未写入。"
+            "去掉 --limit 跑全量。"
+        )
+    print(f"总耗时 {(time.time() - started) / 60:.1f} min")
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -253,7 +294,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval = sub.add_parser("eval", help="打分表 -> metrics.json")
     p_eval.add_argument("-m", "--method", required=True, help="方法名（或 all-baselines）")
     p_eval.add_argument("-p", "--protocol", default="doi_blocked_v1", help="评估协议")
-    p_eval.add_argument("--leakage", choices=("CLEAN", "LEAKED"), default="CLEAN", help="泄漏状态标注")
+    p_eval.add_argument(
+        "--leakage",
+        choices=("CLEAN", "LEAKED"),
+        default=None,
+        help="泄漏状态标注（默认：pu_pretrained=LEAKED，其余 CLEAN）",
+    )
     p_eval.add_argument("-s", "--scores-dir", default=None, help="打分表目录（默认 data/lab/scores/<m>/<p>/）")
     p_eval.add_argument("-o", "--output", default=None, help="metrics.json 输出路径")
     p_eval.set_defaults(func=cmd_eval)
@@ -263,11 +309,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_board.add_argument("-o", "--output", default=None, help="输出路径（默认 lab/results/scoreboard.md）")
     p_board.set_defaults(func=cmd_scoreboard)
 
-    p_base = sub.add_parser("baselines", help="(Step B2) 运行三条固定基线")
-    p_base.add_argument("-p", "--protocol", default="doi_blocked_v1", help=argparse.SUPPRESS)
-    p_base.add_argument("-m", "--methods", default="all", help=argparse.SUPPRESS)
-    p_base.add_argument("-t", "--threads", type=int, default=8, help=argparse.SUPPRESS)
-    p_base.set_defaults(func=_step_b2_stub)
+    p_base = sub.add_parser("baselines", help="运行固定基线（record/prob/pu-quick/pu-retrain/all）")
+    p_base.add_argument("-p", "--protocol", default="doi_blocked_v1", help="评估协议")
+    p_base.add_argument(
+        "-m", "--methods", default="all",
+        help="all | record | prob | pu-quick | pu-retrain（默认 all）",
+    )
+    p_base.add_argument("-t", "--threads", type=int, default=8, help="并行 worker 数（默认 8）")
+    p_base.add_argument(
+        "--limit", type=int, default=None,
+        help="计时探针：每折只跑前 N 个样本，不写打分表",
+    )
+    p_base.set_defaults(func=cmd_baselines)
 
     return parser
 

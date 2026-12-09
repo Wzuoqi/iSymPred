@@ -84,3 +84,59 @@ def test_real_universe_parsing(real_assets):
     # ~6% of amplicon samples have lineage strings that stop before the
     # genus rank (no g__ token); these legitimately yield an empty set.
     assert empty <= 8, f"{empty}/{len(ids)} samples produced no genera"
+
+
+# ---------------------------------------------------------------------------
+# Baseline adapter integration (opt-in; runs the REAL product predictor on
+# fold 0 only, with a small sample limit, into tmp dirs)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def baseline_runner(tmp_path_factory):
+    """A BaselineRunner over the official splits, fold 0 only, 4 samples,
+    writing into module-scoped tmp dirs (official data/lab untouched)."""
+    from lab.common.baselines import BaselineRunner
+    from lab.common.splits import PROTOCOL_DCI
+
+    splits_dir = REPO_ROOT / "data" / "lab" / "splits" / PROTOCOL_DCI
+    if not splits_dir.is_dir():
+        pytest.skip("official splits not generated yet (run: python -m lab splits)")
+    tmp = tmp_path_factory.mktemp("baselines")
+    runner = BaselineRunner(
+        paths=default_asset_paths(REPO_ROOT),
+        splits_dir=splits_dir,
+        protocol=PROTOCOL_DCI,
+        cache_root=tmp / "cache",
+        scores_root=tmp / "scores",
+        models_root=tmp / "models",
+        threads=4,
+        limit=4,
+    )
+    runner.folds = [0]  # timing probe scope
+    return runner
+
+
+def test_record_predictor_extraction_and_scores(baseline_runner):
+    import time
+
+    start = time.time()
+    baseline_runner.run("record_predictor")
+    elapsed = time.time() - start
+    # --limit mode: cache written, no score tables.
+    assert not (baseline_runner.scores_root / "record_predictor").exists()
+    rate_per_sample = elapsed / (4 * len(baseline_runner.folds))
+    print(f"\nrecord_predictor: {rate_per_sample:.2f}s/sample effective (4 workers)")
+    assert rate_per_sample < 30  # sanity ceiling
+
+
+def test_probabilistic_extraction(baseline_runner):
+    baseline_runner.run("record_probabilistic")
+    feat_dir = baseline_runner._features_dir("prob", 0, "test")
+    matrices = list(feat_dir.rglob("*_feature_matrix.tsv"))
+    assert matrices, "probabilistic extraction produced no feature matrices"
+
+
+def test_pu_pretrained_needs_full_features(baseline_runner):
+    # With --limit the runner refuses to write scores; extraction succeeds.
+    baseline_runner.run("pu_pretrained")
+    assert not (baseline_runner.scores_root / "pu_pretrained").exists()

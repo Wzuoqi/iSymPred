@@ -83,7 +83,7 @@ def render_scoreboard(records: List[Dict], protocol: str) -> str:
         "## Primary Table",
         "",
         "| Method | Kind | Leakage | " + " | ".join(h for _, h in PRIMARY_COLUMNS) + " | No-Top5 Sample AUPRC |",
-        "|--------|------|---------" + "|" * len(PRIMARY_COLUMNS) + "----------------------|",
+        "|" + "|".join(["--------"] * (len(PRIMARY_COLUMNS) + 4)) + "|",
     ]
     for record in records:
         payload = record["payload"]
@@ -115,12 +115,14 @@ def render_scoreboard(records: List[Dict], protocol: str) -> str:
             lines.append(f"| `{payload['method']}` | " + " | ".join(cells) + " |")
 
     lines += ["", "## Footnotes", ""]
-    for i, record in enumerate(records, start=1):
+    n = 1
+    for record in records:
         method = record["payload"]["method"]
         note = FOOTNOTES.get(method) or record["payload"].get("leakage_notes")
         if note:
-            lines.append(f"{i}. `{method}`: {note}")
-    if not any(FOOTNOTES.get(r["payload"]["method"]) for r in records):
+            lines.append(f"{n}. `{method}`: {note}")
+            n += 1
+    if n == 1:
         lines.append("_（无）_")
     lines.append("")
     return "\n".join(lines)
