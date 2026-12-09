@@ -300,7 +300,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="泄漏状态标注（默认：pu_pretrained=LEAKED，其余 CLEAN）",
     )
-    p_eval.add_argument("-s", "--scores-dir", default=None, help="打分表目录（默认 data/lab/scores/<m>/<p>/）")
+    p_eval.add_argument("-s", "--scores-dir", default=None, help="打分表目录（默认 data/build/lab/scores/<m>/<p>/）")
     p_eval.add_argument("-o", "--output", default=None, help="metrics.json 输出路径")
     p_eval.set_defaults(func=cmd_eval)
 

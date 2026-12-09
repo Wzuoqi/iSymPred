@@ -21,16 +21,13 @@ Output format (Standardized):
 
 Usage:
     python preprocess_kreport.py \
-        --input-dir data/ml_training/metagenomic/raw_samples/ \
-        --output-dir data/ml_training/metagenomic/processed/standardized/
+        --input-dir data/raw/metagenomic/samples/ \
+        --output-dir data/build/ml/metagenomic/standardized/
 
 Output structure:
-    data/ml_training/metagenomic/
-    ├── raw_samples/
-    │   └── {SRA_ID}.kreport
-    └── processed/
-        └── standardized/
-            └── {SRA_ID}.tsv
+    data/build/ml/metagenomic/
+    └── standardized/
+        └── {SRA_ID}.tsv
 """
 
 import re

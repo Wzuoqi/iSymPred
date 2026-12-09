@@ -33,8 +33,8 @@ def main():
     "--output-dir",
     "-o",
     type=click.Path(),
-    default="data",
-    help="Output directory for built database (default: data/)",
+    default="data/build/db",
+    help="Output directory for built database (default: data/build/db)",
 )
 @click.option(
     "--db-type",
@@ -84,8 +84,8 @@ def build_db(input_dir, output_dir, db_type):
     "--db-path",
     "-d",
     type=click.Path(exists=True),
-    default="data/taxonomy_db",
-    help="Path to taxonomy database (default: data/taxonomy_db)",
+    default="data/build/db/taxonomy_db",
+    help="Path to taxonomy database (default: data/build/db/taxonomy_db)",
 )
 @click.option(
     "--format",
@@ -138,8 +138,8 @@ def predict_16s(input, output, host, db_path, format):
     "--db-path",
     "-d",
     type=click.Path(exists=True),
-    default="data/gene_db",
-    help="Path to gene database (default: data/gene_db)",
+    default="data/build/db/gene_db",
+    help="Path to gene database (default: data/build/db/gene_db)",
 )
 @click.option(
     "--threads",
@@ -602,8 +602,8 @@ def merge_labels(features, labels, output, build_doi_map, doi_map_output):
     "--output",
     "-o",
     type=click.Path(),
-    default="data/ml_training/models",
-    help="Output directory for trained model (default: data/ml_training/models)",
+    default="data/build/ml/models",
+    help="Output directory for trained model (default: data/build/ml/models)",
 )
 @click.option(
     "--n-estimators",
@@ -639,7 +639,7 @@ def train_pu(input, output, n_estimators, val_ratio, seed, verbose):
     that can identify true symbionts from unlabeled data.
 
     Example:
-        isympred train-pu -i data/ml_training/processed/merged_training_data.tsv -o models/ -n 100
+        isympred train-pu -i data/build/ml/combined/merged_training_data.tsv -o models/ -n 100
     """
     import logging
     from isympred.ml.trainer import train_pu_model
@@ -699,8 +699,8 @@ def train_pu(input, output, n_estimators, val_ratio, seed, verbose):
     "--model-dir",
     "-m",
     type=click.Path(exists=True),
-    default="data/ml_training/models",
-    help="Directory containing trained model (default: data/ml_training/models)",
+    default="data/build/ml/models",
+    help="Directory containing trained model (default: data/build/ml/models)",
 )
 @click.option(
     "--threshold",

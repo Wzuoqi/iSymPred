@@ -486,7 +486,7 @@ Final_Score = Match_Level_Score × CLR_to_Score × Host_Match_Weight × Evidence
 ## 4. 模型文件
 
 ```
-data/ml_training/models/combined/
+data/build/ml/models/combined/
 ├── pu_model.pkl              # PU Bagging 分类器
 ├── calibrator.pkl            # Isotonic Regression 校准器
 ├── model_metadata.json        # 模型元数据
@@ -525,9 +525,9 @@ data/ml_training/models/combined/
 ## 6. 参考信息
 
 - **Symbiont Database**: `isympred/database/symbiont_record/record_db.tsv`
-- **Prior Labels**: `data/ml_training/prior_labels/labels260331.tab`
-- **Feature Matrix**: `data/ml_training/{amplicon,metagenomic}/processed/features/`
-- **Merged Data**: `data/ml_training/combined/merged_training_data.tsv`
+- **Prior Labels**: `data/raw/labels/labels260331.tab`
+- **Feature Matrix**: `data/build/ml/{amplicon,metagenomic}/features/`
+- **Merged Data**: `data/build/ml/combined/merged_training_data.tsv`
 
 ---
 
@@ -549,10 +549,10 @@ data/ml_training/models/combined/
 | 参数 | 值 |
 |------|-----|
 | 特征提取 | probabilistic (Phylogenetic Decay + Noisy-OR) |
-| DOI 排除映射 | `data/ml_training/processed/doi_exclusion_map.pkl` |
+| DOI 排除映射 | `data/build/ml/experiments/doi_exclusion_map.pkl` |
 | 输入数据 | Amplicon (2,978 样本) |
-| 特征输出 | `data/ml_training/processed/features_excluded/` |
-| 模型输出 | `data/ml_training/models/doi_excluded/` |
+| 特征输出 | `data/build/ml/experiments/features_excluded/` |
+| 模型输出 | `data/build/ml/models/doi_excluded/` |
 
 ### 7.3 DOI 排除映射统计
 
@@ -652,7 +652,7 @@ data/ml_training/models/combined/
 ### 7.11 模型文件
 
 ```
-data/ml_training/models/doi_excluded/
+data/build/ml/models/doi_excluded/
 ├── pu_model.pkl              # PU Bagging 分类器
 ├── calibrator.pkl            # Isotonic Regression 校准器
 ├── model_metadata.json       # 模型元数据
@@ -661,7 +661,7 @@ data/ml_training/models/doi_excluded/
 
 ### 7.12 参考信息
 
-- **DOI 排除映射**: `data/ml_training/processed/doi_exclusion_map.pkl`
-- **特征矩阵**: `data/ml_training/processed/features_excluded/`
-- **合并数据**: `data/ml_training/processed/merged_data_excluded.tsv`
-- **训练摘要**: `data/ml_training/processed/merge_summary.txt`
+- **DOI 排除映射**: `data/build/ml/experiments/doi_exclusion_map.pkl`
+- **特征矩阵**: `data/build/ml/experiments/features_excluded/`
+- **合并数据**: `data/build/ml/experiments/merged_data_excluded.tsv`
+- **训练摘要**: `data/build/ml/experiments/merge_summary.txt`

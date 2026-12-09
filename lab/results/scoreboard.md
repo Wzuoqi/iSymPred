@@ -1,6 +1,6 @@
 # iSymPred Lab Scoreboard
 
-Generated: 2026-12-09T06:49:53Z | Protocol: `doi_blocked_v1` | split_hash: `sha256:ca8182f7985c29f9a81a57ad357dea4e02b8ba9d3e49de6aeefe5569031e0638`
+Generated: 2026-12-09T08:26:39Z | Protocol: `doi_blocked_v1` | split_hash: `sha256:ca8182f7985c29f9a81a57ad357dea4e02b8ba9d3e49de6aeefe5569031e0638`
 
 Mean ± std over folds. `Row Pos Cov` = share of positives that received any score (the ceiling for row-level recall). Unserved cells rank tied-last.
 

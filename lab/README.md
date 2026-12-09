@@ -63,9 +63,9 @@ venv/bin/python -m lab status --write && venv/bin/python -m lab status --check
 
 | 契约 | 位置 | 说明 |
 |------|------|------|
-| 折清单 | `data/lab/splits/<protocol>/manifest.json` + `fold_<k>.json` | 每折：测试样本、需从 record_db 剔除的 DOI、过滤后数据库路径；预留 `excluded_host_orders` / `excluded_genera` 给未来协议 |
-| 过滤数据库 | `data/lab/splits/<protocol>/record_db_fold_<k>.tsv`（与 `function_tag.tsv` 同目录） | 所有基线与方向统一读取，杜绝各自实现 DOI 过滤 |
-| 打分表 | `data/lab/scores/<method>/<protocol>/fold_<k>.tsv.gz` | 列：`Sample_ID, Taxon, Function, score [, score_lo, score_hi]`；`Sample_ID = SRA::Amplicon\|Metagenome`；`Taxon` = 规范化属名或 `*`（样本级方法）；稀疏——未打分格子按并列末位处理 |
+| 折清单 | `data/build/lab/splits/<protocol>/manifest.json` + `fold_<k>.json` | 每折：测试样本、需从 record_db 剔除的 DOI、过滤后数据库路径；预留 `excluded_host_orders` / `excluded_genera` 给未来协议 |
+| 过滤数据库 | `data/build/lab/splits/<protocol>/record_db_fold_<k>.tsv`（与 `function_tag.tsv` 同目录） | 所有基线与方向统一读取，杜绝各自实现 DOI 过滤 |
+| 打分表 | `data/build/lab/scores/<method>/<protocol>/fold_<k>.tsv.gz` | 列：`Sample_ID, Taxon, Function, score [, score_lo, score_hi]`；`Sample_ID = SRA::Amplicon\|Metagenome`；`Taxon` = 规范化属名或 `*`（样本级方法）；稀疏——未打分格子按并列末位处理 |
 | 指标 | `lab/results/**.metrics.json` | 泄漏状态、5 折均值±标准差、分大类/分模态、去 top5 大研究敏感性 |
 | 方向规格 | `lab/<id>/spec.json` | 注册表的数据源；`id` 必须与目录名一致 |
 | 状态卡 | `lab/<id>/STATUS.md` | 7 节固定结构；状态行被 `--check` 校验 |
@@ -82,7 +82,7 @@ lab/
 ├── d01_graph/ … d07_conformal/   # 7 个候选方向
 ├── archive/             # 被砍掉的方向整体移入
 └── results/             # 小体积证据（scoreboard.md、metrics.json）
-data/lab/                # 大体积产物（切分/缓存/模型/打分表，已 gitignore）
+data/build/lab/                # 大体积产物（切分/缓存/模型/打分表，已 gitignore）
 ```
 
 ## 方向登记表

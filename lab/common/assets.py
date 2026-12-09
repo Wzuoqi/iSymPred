@@ -33,14 +33,15 @@ class AssetPaths:
 
 
 def default_asset_paths(repo_root: Path = REPO_ROOT) -> AssetPaths:
-    ml = repo_root / "data" / "ml_training"
+    raw = repo_root / "data" / "raw"
+    build = repo_root / "data" / "build"
     return AssetPaths(
         record_db=repo_root / "isympred" / "database" / "symbiont_record" / "record_db.tsv",
         function_tag=repo_root / "isympred" / "database" / "symbiont_record" / "function_tag.tsv",
-        labels=ml / "prior_labels" / "labels260331.tab",
+        labels=raw / "labels" / "labels260331.tab",
         standardized_dirs=(
-            ("Amplicon", ml / "amplicon" / "processed" / "standardized"),
-            ("Metagenome", ml / "metagenomic" / "processed" / "standardized"),
+            ("Amplicon", build / "ml" / "amplicon" / "standardized"),
+            ("Metagenome", build / "ml" / "metagenomic" / "standardized"),
         ),
     )
 

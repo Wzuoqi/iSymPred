@@ -16,10 +16,10 @@ Output:
 
 Usage:
     python extract_features.py \
-        --input-dir data/ml_training/processed/standardized/ \
-        --output-dir data/ml_training/processed/features/ \
+        --input-dir data/build/ml/amplicon/standardized/ \
+        --output-dir data/build/ml/amplicon/features/ \
         --db isympred/database/symbiont_record/record_db.tsv \
-        --prior-labels data/ml_training/prior_labels/key_symbionts.tsv
+        --prior-labels data/raw/labels/labels260331.tab
 """
 
 import os

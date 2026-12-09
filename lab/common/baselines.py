@@ -4,9 +4,9 @@ Every extraction runs the *product code exactly as production does*
 (``isympred.ml.extract_features.process_single_sample`` -> RecordPredictor
 / RecordPredictorProbabilistic) against the FOLD-FILTERED record_db from
 ``lab.common.splits``, in a process pool, resumable per sample through
-the feature cache under ``data/lab/cache/features/``.
+the feature cache under ``data/build/lab/cache/features/``.
 
-Methods (score tables under ``data/lab/scores/<method>/<protocol>/``):
+Methods (score tables under ``data/build/lab/scores/<method>/<protocol>/``):
 
 ===================  =======  =====================================================
 record_predictor     CLEAN    ``Adjusted_Score_Max`` from the legacy feature matrix
@@ -390,7 +390,7 @@ class BaselineRunner:
 
     def _run_pu_pretrained(self) -> List[Path]:
         # Leakage lives in the model: features are the fold's CLEAN ones.
-        model_dir = REPO_ROOT / "data" / "ml_training" / "models" / "combined"
+        model_dir = REPO_ROOT / "data" / "build" / "ml" / "models" / "combined"
         if not (model_dir / "pu_model.pkl").exists():
             raise FileNotFoundError(f"pretrained PU model not found: {model_dir}")
         for fold in self.folds:

@@ -15,12 +15,14 @@ class Config:
     # Project root directory
     PROJECT_ROOT = Path(__file__).parent.parent
 
-    # Data directories
+    # Data directories (raw = append-only source data; build = regenerable products)
     ASSETS_DIR = PROJECT_ROOT / "assets"
     DATA_DIR = PROJECT_ROOT / "data"
-    TAXONOMY_DB_DIR = DATA_DIR / "taxonomy_db"
-    GENE_DB_DIR = DATA_DIR / "gene_db"
-    ONTOLOGY_DIR = DATA_DIR / "ontology"
+    RAW_DIR = DATA_DIR / "raw"
+    BUILD_DIR = DATA_DIR / "build"
+    TAXONOMY_DB_DIR = BUILD_DIR / "db" / "taxonomy_db"
+    GENE_DB_DIR = BUILD_DIR / "db" / "gene_db"
+    ONTOLOGY_DIR = BUILD_DIR / "db" / "ontology"
 
     # Database file names
     TAXONOMY_MAPPING_FILE = "taxonomy_function_mapping.tsv"

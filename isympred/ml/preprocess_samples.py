@@ -16,8 +16,8 @@ Output format (Standardized):
 
 Usage:
     python preprocess_samples.py \
-        --input-dir data/ml_training/raw_samples/ \
-        --output-dir data/ml_training/processed/standardized/
+        --input-dir data/raw/amplicon/samples/ \
+        --output-dir data/build/ml/amplicon/standardized/
 """
 
 import os

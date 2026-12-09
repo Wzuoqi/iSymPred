@@ -5,8 +5,8 @@ Batch processing of SRA samples using record_predictor to generate feature matri
 
 Usage:
     python -m isympred.ml.feature_builder \
-        --input-dir data/ml_training/raw_samples/ \
-        --output-dir data/ml_training/processed/features/ \
+        --input-dir data/raw/amplicon/samples/ \
+        --output-dir data/build/ml/amplicon/features/ \
         --db isympred/database/symbiont_record/record_db.tsv
 """
 

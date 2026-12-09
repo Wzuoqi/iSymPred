@@ -45,8 +45,27 @@ htmlcov/
 .tox/
 .nox/
 
-# Data directories (exclude large data files)
-data/
+# Data: exclude by default; track human-curated raw source files
+# (raw 源头文件进 git 以保留变更历史；taxdump/样本/全部 build/ 仍排除)
+data/*
+!data/README.md
+!data/raw/
+data/raw/*
+!data/raw/record/
+!data/raw/labels/
+!data/raw/amplicon/
+!data/raw/metagenomic/
+data/raw/record/*
+!data/raw/record/raw_symbiont_record.tsv
+data/raw/labels/*
+!data/raw/labels/*.tab
+data/raw/amplicon/*
+!data/raw/amplicon/MANIFEST.tsv
+!data/raw/amplicon/README.md
+data/raw/metagenomic/*
+!data/raw/metagenomic/MANIFEST.tsv
+!data/raw/metagenomic/README.md
+!data/raw/metagenomic/tar_samples.txt
 assets/*.xlsx
 assets/*.csv
 assets/*.fasta
@@ -59,6 +78,9 @@ assets/*.faa
 
 # DIAMOND files
 *.dmnd
+
+# Built host taxonomy db (regenerable from taxdump; not distributed)
+isympred/database/host_taxonomy/insect_taxonomy.db
 
 # Temporary files
 *.tmp

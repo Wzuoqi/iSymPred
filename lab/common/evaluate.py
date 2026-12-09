@@ -62,7 +62,7 @@ class EvalContext:
         universe = build_function_universe(record_db)
         category_map = build_category_map(function_tag, universe)
         sample_index = build_sample_index(asset_paths.standardized_dirs)
-        cache_path = repo_root / "data" / "lab" / "cache" / "sample_genera.json.gz"
+        cache_path = DATA_LAB_ROOT / "cache" / "sample_genera.json.gz"
         sample_genera = load_or_build_sample_genera(
             sample_index, cache_path, manifest.get("min_abundance", 0)
         )
@@ -258,7 +258,7 @@ def summary_cell(payload: Dict, key: str) -> str:
 
 
 def find_method_score_dirs(protocol: str, data_lab_root: Path = DATA_LAB_ROOT) -> Dict[str, Path]:
-    """Scan ``data/lab/scores/<method>/<protocol>/`` for complete methods."""
+    """Scan ``data/build/lab/scores/<method>/<protocol>/`` for complete methods."""
     found: Dict[str, Path] = {}
     scores_root = data_lab_root / "scores"
     if not scores_root.is_dir():

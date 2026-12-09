@@ -52,8 +52,8 @@ isympred predict-16s \
 
 ```bash
 isympred train-pu \
-    -i data/ml_training/processed/merged_training_data.tsv \
-    -o data/ml_training/models/ \
+    -i data/build/ml/combined/merged_training_data.tsv \
+    -o data/build/ml/models/ \
     --n-estimators 100
 ```
 
@@ -63,7 +63,7 @@ isympred train-pu \
 isympred predict-pu \
     -i new_sample.tsv \
     -o predictions.tsv \
-    -m data/ml_training/models/
+    -m data/build/ml/models/
 ```
 
 ## Key Features

@@ -94,11 +94,11 @@ def test_real_universe_parsing(real_assets):
 @pytest.fixture(scope="module")
 def baseline_runner(tmp_path_factory):
     """A BaselineRunner over the official splits, fold 0 only, 4 samples,
-    writing into module-scoped tmp dirs (official data/lab untouched)."""
+    writing into module-scoped tmp dirs (official data/build/lab untouched)."""
     from lab.common.baselines import BaselineRunner
     from lab.common.splits import PROTOCOL_DCI
 
-    splits_dir = REPO_ROOT / "data" / "lab" / "splits" / PROTOCOL_DCI
+    splits_dir = REPO_ROOT / "data" / "build" / "lab" / "splits" / PROTOCOL_DCI
     if not splits_dir.is_dir():
         pytest.skip("official splits not generated yet (run: python -m lab splits)")
     tmp = tmp_path_factory.mktemp("baselines")

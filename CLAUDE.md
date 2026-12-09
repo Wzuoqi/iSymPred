@@ -140,11 +140,22 @@ cli.py (Click commands)
 
 ## Data Locations
 
-- **Reference data**: `assets/` (raw Excel/FASTA files)
-- **Databases**: `isympred/database/symbiont_record/record_db.tsv`
-- **Host taxonomy**: `isympred/database/host_taxonomy/insect_taxonomy.db`
+数据按再生性分两层（详见 `data/README.md`，git 只追踪 raw/ 下人工源头文件）：
+
+- **Raw 源头数据**（只进不改）：`data/raw/`（record 主表、labels、NCBI taxdump、amplicon/metagenomic 原始样本 + MANIFEST）
+- **Build 派生产物**（可整体重建）：`data/build/`（ml 中间产物与模型、lab 的 splits/cache/scores/models）
+- **内置数据库**：`isympred/database/symbiont_record/record_db.tsv`（由 `data/raw/record/raw_symbiont_record.tsv` 格式化而来）
+- **宿主分类库**：`isympred/database/host_taxonomy/insect_taxonomy.db`（由 taxdump 构建；运行时预测走 ete3 NCBITaxa）
 - **Test data**: `tests/data/`
-- **Temp output**: `tmp/`
+- **Temp output**: `tmp/`（不入 git）
+
+## Reference Library (外部素材库)
+
+仓库外层 `../reference/`（`/data/home/wangzuoqi/01_project/05_iSymPred/reference/`）是项目的**参考素材库**（同类软件源码、文献、笔记），不进 git、不参与构建测试，但**做算法设计、工具对比、文献调研时必须主动查阅**：
+
+- **先读 `../reference/INDEX.md`**（素材登记表），按"位置"列深入具体素材；规则详见 `../reference/README.md`
+- **只读不拷**：借鉴算法思路可以，不得 import 或复制第三方代码进仓库（Tax4Fun = GPL v3；FAPROTAX = 类 BSD-3 自定义条款）
+- **新增素材必须登记** `INDEX.md`；不改第三方源码本身，笔记写在素材目录内的 `<素材名>_notes.md`
 
 ## 16S Matching Logic
 

@@ -27,7 +27,7 @@ __version__ = "0.1.0"
 # --- Path constants (stdlib only; no heavy imports at package load) ---
 LAB_ROOT: Path = Path(__file__).resolve().parent
 REPO_ROOT: Path = LAB_ROOT.parent
-DATA_LAB_ROOT: Path = REPO_ROOT / "data" / "lab"
+DATA_LAB_ROOT: Path = REPO_ROOT / "data" / "build" / "lab"
 RESULTS_DIR: Path = LAB_ROOT / "results"
 TEMPLATE_DIR: Path = LAB_ROOT / "_template"
 ARCHIVE_DIR: Path = LAB_ROOT / "archive"

@@ -16,9 +16,9 @@ Output:
 
 Usage:
     python merge_and_label.py \
-        --features-dir data/ml_training/processed/features/ \
-        --prior-labels data/ml_training/prior_labels/key_symbionts.tsv \
-        --output data/ml_training/processed/merged_training_data.tsv
+        --features-dir data/build/ml/amplicon/features/ \
+        --prior-labels data/raw/labels/labels260331.tab \
+        --output data/build/ml/amplicon/merged_training_data.tsv
 """
 
 import os
